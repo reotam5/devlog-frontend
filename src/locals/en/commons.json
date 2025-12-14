@@ -4,6 +4,7 @@
   "settings.theme.dark": "Dark",
   "settings.theme.system": "System",
   "auth.login": "Log in",
+  "auth.follow": "Follow",
   "page.home.tab.trending": "Trending",
   "page.home.tab.explore": "Explore",
   "page.home.button.seeMore": "See More"
