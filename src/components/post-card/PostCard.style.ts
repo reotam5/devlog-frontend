@@ -26,7 +26,6 @@ export const useStyles = makeStyles({
     },
   },
   content: {
-    height: '-webkit-fill-available',
     overflow: 'hidden',
     width: '100%',
   },

@@ -1,0 +1,26 @@
+import { makeStyles, tokens } from "@fluentui/react-components";
+
+export const useStyles = makeStyles({
+  container: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '8px',
+  },
+  tablist: {
+    '>button': {
+      paddingTop: '0px'
+    }
+  },
+  toolbar: {
+    backgroundColor: 'transparent',
+    borderRadius: '0px',
+    borderBottom: `1px solid ${tokens.colorNeutralStroke2}`,
+  },
+  contentEditable: {
+  },
+  footer: {
+    display: 'flex',
+    justifyContent: 'flex-end',
+    padding: '12px',
+  },
+});

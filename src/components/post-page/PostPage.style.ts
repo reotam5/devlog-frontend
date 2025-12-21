@@ -46,10 +46,6 @@ export const useStyles = makeStyles({
     color: tokens.colorNeutralForeground3,
     fontSize: "15px",
   },
-  followButton: {
-    marginLeft: "8px",
-  },
-
   content: {
     display: "grid",
     gridTemplateColumns: "3fr 1fr",
@@ -66,5 +62,13 @@ export const useStyles = makeStyles({
   },
   side: {
     backgroundColor: tokens.colorNeutralBackground1,
+    height: "fit-content",
+    position: "sticky",
+    top: "24px",
+
+    '@media (max-width: 992px)': {
+      position: "static",
+      top: "auto",
+    }
   },
 });

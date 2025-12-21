@@ -1,26 +1,21 @@
-import { Avatar, Button } from "@fluentui/react-components";
-import { useTranslation } from "react-i18next";
+import { Avatar } from "@fluentui/react-components";
+import PostAuthorCard from "../post-author-card/PostAuthorCard";
+import PostSection, { type IPostSection } from "../post-section/PostSection";
 import { useStyles } from "./PostPage.style";
 
 interface PostPageProps {
   emoji?: string;
   title?: string;
-  userId?: string;
+
   userImage?: string;
   username?: string;
+  userBio?: string;
+  onClickAuthor?: () => void;
+  onClickFollow?: () => void;
+
   updatedAt?: string;
 
-  sections?: PostSection[];
-}
-
-interface PostSection {
-  content: string;
-  userId: string;
-  username: string;
-  userImage?: string;
-  createdAt: string;
-
-  replies: PostSection[];
+  sections?: IPostSection[];
 }
 
 const PostPage = ({
@@ -28,11 +23,14 @@ const PostPage = ({
   title,
   username,
   userImage,
-  userId,
+  userBio,
   updatedAt,
+  sections,
+
+  onClickAuthor,
+  onClickFollow,
 }: PostPageProps) => {
   const classes = useStyles();
-  const { t } = useTranslation();
 
   return (
     <div className={classes.container}>
@@ -42,19 +40,29 @@ const PostPage = ({
           <h1 className={classes.title}>{title}</h1>
           <div className={classes.userInfo}>
             <div className={classes.date}>{updatedAt && (new Date(updatedAt))?.toLocaleDateString()}</div>
-            <Avatar className={classes.avatar} name={username} image={{ src: userImage }} size={24} />
-            <span className={classes.username}>{username}</span>
-            <Button className={classes.followButton} appearance="secondary" shape="circular">{t('auth.follow')}</Button>
+            <Avatar className={classes.avatar} name={username} image={{ src: userImage }} size={24} onClick={() => onClickAuthor?.()} />
+            <span className={classes.username} tabIndex={0} onClick={() => onClickAuthor?.()}>{username}</span>
           </div>
         </div>
       </div>
 
       <div className={classes.content}>
         <div className={classes.main}>
-          hello
+          {sections?.map((section, index) => (
+            <PostSection
+              key={index}
+              section={section}
+            />
+          ))}
         </div>
         <div className={classes.side}>
-          hello
+          <PostAuthorCard
+            username={username}
+            bio={userBio}
+            userImage={userImage}
+            onClickFollow={onClickFollow}
+            onClickAuthor={onClickAuthor}
+          />
         </div>
       </div>
     </div>
