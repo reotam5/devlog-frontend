@@ -10,5 +10,6 @@
   "page.home.button.seeMore": "See More",
   "page.post.reply.toggle.on": "Show {{count}} replies",
   "page.post.reply.toggle.off": "Hide replies",
-  "page.post.button.reply": "Reply"
+  "page.post.button.reply": "Reply",
+  "page.profile.tab.logs": "Logs"
 }

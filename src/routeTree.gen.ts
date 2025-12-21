@@ -16,7 +16,6 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as UserUser_idRouteImport } from './routes/user.$user_id'
 import { Route as LogLog_idRouteImport } from './routes/log.$log_id'
 import { Route as HomeTrendingRouteImport } from './routes/home.trending'
-import { Route as HomeExploreRouteImport } from './routes/home.explore'
 
 const UserRoute = UserRouteImport.update({
   id: '/user',
@@ -53,18 +52,12 @@ const HomeTrendingRoute = HomeTrendingRouteImport.update({
   path: '/trending',
   getParentRoute: () => HomeRoute,
 } as any)
-const HomeExploreRoute = HomeExploreRouteImport.update({
-  id: '/explore',
-  path: '/explore',
-  getParentRoute: () => HomeRoute,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/home': typeof HomeRouteWithChildren
   '/log': typeof LogRouteWithChildren
   '/user': typeof UserRouteWithChildren
-  '/home/explore': typeof HomeExploreRoute
   '/home/trending': typeof HomeTrendingRoute
   '/log/$log_id': typeof LogLog_idRoute
   '/user/$user_id': typeof UserUser_idRoute
@@ -74,7 +67,6 @@ export interface FileRoutesByTo {
   '/home': typeof HomeRouteWithChildren
   '/log': typeof LogRouteWithChildren
   '/user': typeof UserRouteWithChildren
-  '/home/explore': typeof HomeExploreRoute
   '/home/trending': typeof HomeTrendingRoute
   '/log/$log_id': typeof LogLog_idRoute
   '/user/$user_id': typeof UserUser_idRoute
@@ -85,7 +77,6 @@ export interface FileRoutesById {
   '/home': typeof HomeRouteWithChildren
   '/log': typeof LogRouteWithChildren
   '/user': typeof UserRouteWithChildren
-  '/home/explore': typeof HomeExploreRoute
   '/home/trending': typeof HomeTrendingRoute
   '/log/$log_id': typeof LogLog_idRoute
   '/user/$user_id': typeof UserUser_idRoute
@@ -97,7 +88,6 @@ export interface FileRouteTypes {
     | '/home'
     | '/log'
     | '/user'
-    | '/home/explore'
     | '/home/trending'
     | '/log/$log_id'
     | '/user/$user_id'
@@ -107,7 +97,6 @@ export interface FileRouteTypes {
     | '/home'
     | '/log'
     | '/user'
-    | '/home/explore'
     | '/home/trending'
     | '/log/$log_id'
     | '/user/$user_id'
@@ -117,7 +106,6 @@ export interface FileRouteTypes {
     | '/home'
     | '/log'
     | '/user'
-    | '/home/explore'
     | '/home/trending'
     | '/log/$log_id'
     | '/user/$user_id'
@@ -181,23 +169,14 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HomeTrendingRouteImport
       parentRoute: typeof HomeRoute
     }
-    '/home/explore': {
-      id: '/home/explore'
-      path: '/explore'
-      fullPath: '/home/explore'
-      preLoaderRoute: typeof HomeExploreRouteImport
-      parentRoute: typeof HomeRoute
-    }
   }
 }
 
 interface HomeRouteChildren {
-  HomeExploreRoute: typeof HomeExploreRoute
   HomeTrendingRoute: typeof HomeTrendingRoute
 }
 
 const HomeRouteChildren: HomeRouteChildren = {
-  HomeExploreRoute: HomeExploreRoute,
   HomeTrendingRoute: HomeTrendingRoute,
 }
 

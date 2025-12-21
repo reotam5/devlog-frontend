@@ -14,6 +14,8 @@ interface PostCardProps {
   likes?: number;
   comments?: number;
 
+  hideAuthor?: boolean;
+
   onClickCard?: () => void;
   onClickAuthor?: () => void;
 }
@@ -26,6 +28,7 @@ const PostCard = ({
   date = new Date(),
   likes = 0,
   comments = 0,
+  hideAuthor = false,
   onClickCard,
   onClickAuthor
 }: PostCardProps) => {
@@ -40,9 +43,13 @@ const PostCard = ({
       <div className={classes.content}>
         <h3 className={classes.title} onClick={() => onClickCard?.()} tabIndex={0}>{title}</h3>
         <div className={classes.meta}>
-          <Avatar className={classes.avatar} name={username} image={{ src: userImage }} size={24} onClick={() => onClickAuthor?.()} />
+          {!hideAuthor && (
+            <Avatar className={classes.avatar} name={username} image={{ src: userImage }} size={24} onClick={() => onClickAuthor?.()} />
+          )}
           <div className={classes.metatext}>
-            <span className={classes.authorName} onClick={() => onClickAuthor?.()} tabIndex={0}>{username}</span>
+            {!hideAuthor && (
+              <span className={classes.authorName} onClick={() => onClickAuthor?.()} tabIndex={0}>{username}</span>
+            )}
             <span>{formatRelativeTime(date)}</span>
             <span><Heart12Regular /> {likes}</span>
             <span><ChatEmpty12Regular /> {comments}</span>
