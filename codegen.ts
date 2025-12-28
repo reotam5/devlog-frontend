@@ -8,7 +8,7 @@ const config: CodegenConfig = {
     "src/helpers/graphql/generated/": {
       preset: "client",
       config: {
-        useTypeImports: true
+        useTypeImports: true,
       },
       plugins: [],
     },
