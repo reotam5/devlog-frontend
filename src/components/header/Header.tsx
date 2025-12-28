@@ -33,6 +33,7 @@ const Header = ({ theme = "light" }: HeaderProps) => {
     setTheme,
     isLoggedIn,
     user,
+    onClickAvatar,
   } = useHeaderComponent();
 
   return (
@@ -83,7 +84,11 @@ const Header = ({ theme = "light" }: HeaderProps) => {
 
         {/* if loggedin, show avatar else show login button */}
         {isLoggedIn ? (
-          <Avatar name={user?.name} image={{ src: user?.picture }} />
+          <Avatar
+            name={user?.name}
+            image={{ src: user?.picture }}
+            onClick={onClickAvatar}
+          />
         ) : (
           <Button
             appearance="primary"

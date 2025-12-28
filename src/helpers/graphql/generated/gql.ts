@@ -20,6 +20,8 @@ type Documents = {
     "\n  query Me {\n    me {\n      createdAt\n      email\n      id\n      name\n      picture\n      updatedAt\n      username\n      bio\n    }\n  }\n": typeof types.MeDocument,
     "\n  query Post($postId: Int!, $findLogByPostInput: FindLogByPostInput!) {\n    post(id: $postId) {\n      emoji\n      id\n      title\n      updatedAt\n      user {\n        id\n        name\n        picture\n        bio\n      }\n    }\n    logByPost(findLogByPostInput: $findLogByPostInput) {\n      totalCount\n      logs {\n        commentCount\n        content\n        createdAt\n        id\n        updatedAt\n        user {\n          id\n          name\n          picture\n        }\n      }\n    }\n  }\n": typeof types.PostDocument,
     "\n  query CommentByLog($findCommentByLogInput: FindCommentByLogInput!) {\n    commentByLog(findCommentByLogInput: $findCommentByLogInput) {\n      comments {\n        content\n        createdAt\n        id\n        updatedAt\n        user {\n          id\n          name\n          picture\n        }\n      }\n      totalCount\n    }\n  }\n": typeof types.CommentByLogDocument,
+    "\n  query User($userId: String!) {\n    user(id: $userId) {\n      bio\n      id\n      name\n      picture\n      username\n    }\n  }\n": typeof types.UserDocument,
+    "\n  query PostByUser($userId: String!) {\n    postByUser(userId: $userId) {\n      createdAt\n      emoji\n      id\n      title\n      updatedAt\n    }\n  }\n": typeof types.PostByUserDocument,
 };
 const documents: Documents = {
     "\n  mutation CreatePost($createPostInput: CreatePostInput!) {\n    createPost(createPostInput: $createPostInput) {\n      id\n    }\n  }\n": types.CreatePostDocument,
@@ -28,6 +30,8 @@ const documents: Documents = {
     "\n  query Me {\n    me {\n      createdAt\n      email\n      id\n      name\n      picture\n      updatedAt\n      username\n      bio\n    }\n  }\n": types.MeDocument,
     "\n  query Post($postId: Int!, $findLogByPostInput: FindLogByPostInput!) {\n    post(id: $postId) {\n      emoji\n      id\n      title\n      updatedAt\n      user {\n        id\n        name\n        picture\n        bio\n      }\n    }\n    logByPost(findLogByPostInput: $findLogByPostInput) {\n      totalCount\n      logs {\n        commentCount\n        content\n        createdAt\n        id\n        updatedAt\n        user {\n          id\n          name\n          picture\n        }\n      }\n    }\n  }\n": types.PostDocument,
     "\n  query CommentByLog($findCommentByLogInput: FindCommentByLogInput!) {\n    commentByLog(findCommentByLogInput: $findCommentByLogInput) {\n      comments {\n        content\n        createdAt\n        id\n        updatedAt\n        user {\n          id\n          name\n          picture\n        }\n      }\n      totalCount\n    }\n  }\n": types.CommentByLogDocument,
+    "\n  query User($userId: String!) {\n    user(id: $userId) {\n      bio\n      id\n      name\n      picture\n      username\n    }\n  }\n": types.UserDocument,
+    "\n  query PostByUser($userId: String!) {\n    postByUser(userId: $userId) {\n      createdAt\n      emoji\n      id\n      title\n      updatedAt\n    }\n  }\n": types.PostByUserDocument,
 };
 
 /**
@@ -68,6 +72,14 @@ export function graphql(source: "\n  query Post($postId: Int!, $findLogByPostInp
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "\n  query CommentByLog($findCommentByLogInput: FindCommentByLogInput!) {\n    commentByLog(findCommentByLogInput: $findCommentByLogInput) {\n      comments {\n        content\n        createdAt\n        id\n        updatedAt\n        user {\n          id\n          name\n          picture\n        }\n      }\n      totalCount\n    }\n  }\n"): (typeof documents)["\n  query CommentByLog($findCommentByLogInput: FindCommentByLogInput!) {\n    commentByLog(findCommentByLogInput: $findCommentByLogInput) {\n      comments {\n        content\n        createdAt\n        id\n        updatedAt\n        user {\n          id\n          name\n          picture\n        }\n      }\n      totalCount\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  query User($userId: String!) {\n    user(id: $userId) {\n      bio\n      id\n      name\n      picture\n      username\n    }\n  }\n"): (typeof documents)["\n  query User($userId: String!) {\n    user(id: $userId) {\n      bio\n      id\n      name\n      picture\n      username\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  query PostByUser($userId: String!) {\n    postByUser(userId: $userId) {\n      createdAt\n      emoji\n      id\n      title\n      updatedAt\n    }\n  }\n"): (typeof documents)["\n  query PostByUser($userId: String!) {\n    postByUser(userId: $userId) {\n      createdAt\n      emoji\n      id\n      title\n      updatedAt\n    }\n  }\n"];
 
 export function graphql(source: string) {
   return (documents as any)[source] ?? {};

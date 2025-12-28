@@ -16,10 +16,14 @@
   "page.post.title.first": "No logs inside this post yet. Let's post your first log!",
   "page.post.editor.placeholder": "Write your log here...",
   "page.post.reply.placeholder": "Write your comment here...",
-  "page.profile.tab.logs": "Logs",
+  "page.profile.tab.posts": "Posts",
 
   "page.postnew.title": "New posts",
   "page.postnew.subtitle": "Posts are threaded articles for notes, sharing ideas, updates, and discussions.",
   "page.postnew.title.placeholder": "Title",
-  "page.postnew.button.create": "Create post"
+  "page.postnew.button.create": "Create post",
+
+  "page.error.title": "Post not found",
+  "page.error.description": "We couldn't find the post you're looking for. It may have been deleted or you don't have access.",
+  "page.error.button.home": "Back to Home"
 }

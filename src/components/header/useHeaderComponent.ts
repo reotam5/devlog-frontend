@@ -5,8 +5,8 @@ import { useAuth } from "../../hooks/useAuth";
 
 export const useHeaderComponent = () => {
   const navigate = useNavigate();
-  const { isAuthenticated, user } = useAuth0();
-  const { login } = useAuth();
+  const { isAuthenticated } = useAuth0();
+  const { login, user } = useAuth();
 
   return {
     onClickLogin: useCallback(async () => {
@@ -24,6 +24,9 @@ export const useHeaderComponent = () => {
     onClickCreatePost: useCallback(() => {
       navigate({ to: "/log/new" });
     }, [navigate]),
+    onClickAvatar: useCallback(() => {
+      navigate({ to: `/user/${user?.id}` });
+    }, [navigate, user]),
     isLoggedIn: isAuthenticated,
     user,
   };

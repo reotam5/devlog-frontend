@@ -65,3 +65,27 @@ export const commentsQuery = graphql(`
     }
   }
 `);
+
+export const userQuery = graphql(`
+  query User($userId: String!) {
+    user(id: $userId) {
+      bio
+      id
+      name
+      picture
+      username
+    }
+  }
+`);
+
+export const postsByUserQuery = graphql(`
+  query PostByUser($userId: String!) {
+    postByUser(userId: $userId) {
+      createdAt
+      emoji
+      id
+      title
+      updatedAt
+    }
+  }
+`);
