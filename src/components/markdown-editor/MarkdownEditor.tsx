@@ -1,15 +1,35 @@
-import { Button } from '@fluentui/react-components';
-import { SendRegular } from '@fluentui/react-icons';
-import { BlockTypeSelect, BoldItalicUnderlineToggles, headingsPlugin, listsPlugin, ListsToggle, MDXEditor, quotePlugin, Separator, toolbarPlugin, UndoRedo, type MDXEditorMethods } from '@mdxeditor/editor';
-import '@mdxeditor/editor/style.css';
+import { Button } from "@fluentui/react-components";
+import { SendRegular } from "@fluentui/react-icons";
+import {
+  BlockTypeSelect,
+  BoldItalicUnderlineToggles,
+  headingsPlugin,
+  listsPlugin,
+  ListsToggle,
+  MDXEditor,
+  quotePlugin,
+  Separator,
+  toolbarPlugin,
+  UndoRedo,
+  type MDXEditorMethods,
+} from "@mdxeditor/editor";
+import "@mdxeditor/editor/style.css";
 import { useRef } from "react";
-import { useTranslation } from 'react-i18next';
 import { useStyles } from "./MarkdownEditor.style";
 
-const MarkdownEditor = () => {
+interface MarkdownEditorProps {
+  buttonText?: string;
+  onClickSubmit?: (markdown: string) => void;
+  placeholder?: string;
+}
+
+const MarkdownEditor = ({
+  buttonText,
+  onClickSubmit,
+  placeholder,
+}: MarkdownEditorProps) => {
   const classes = useStyles();
   const markdownRef = useRef<MDXEditorMethods>(null);
-  const { t } = useTranslation();
 
   return (
     <div className={classes.container}>
@@ -18,6 +38,7 @@ const MarkdownEditor = () => {
           markdown=""
           ref={markdownRef}
           contentEditableClassName={classes.contentEditable}
+          placeholder={placeholder}
           plugins={[
             headingsPlugin(),
             quotePlugin(),
@@ -35,7 +56,7 @@ const MarkdownEditor = () => {
                   <Separator />
                   <BlockTypeSelect />
                 </>
-              )
+              ),
             }),
           ]}
         />
@@ -44,17 +65,19 @@ const MarkdownEditor = () => {
       <div className={classes.footer}>
         <Button
           appearance="primary"
+          shape="circular"
           icon={<SendRegular />}
-          onClick={() => {
+          onClick={async () => {
             const markdown = markdownRef.current?.getMarkdown();
-            console.log(markdown);
+            await onClickSubmit?.(markdown || "");
+            markdownRef.current?.setMarkdown("");
           }}
         >
-          {t('page.post.button.reply')}
+          {buttonText}
         </Button>
       </div>
     </div>
-  )
-}
+  );
+};
 
 export default MarkdownEditor;

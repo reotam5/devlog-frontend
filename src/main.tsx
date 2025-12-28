@@ -44,6 +44,8 @@ if (!rootElement.innerHTML) {
           redirect_uri: window.location.origin,
           scope: "openid profile email",
         }}
+        cacheLocation="localstorage"
+        useRefreshTokens={true}
       >
         <ApolloClientProvider>
           <FluentProvider theme={webLightTheme}>

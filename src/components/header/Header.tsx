@@ -29,6 +29,7 @@ const Header = ({ theme = "light" }: HeaderProps) => {
     onClickLogin,
     onClickLogo,
     onClickSearch,
+    onClickCreatePost,
     setTheme,
     isLoggedIn,
     user,
@@ -80,6 +81,7 @@ const Header = ({ theme = "light" }: HeaderProps) => {
           onClick={() => onClickSearch?.()}
         />
 
+        {/* if loggedin, show avatar else show login button */}
         {isLoggedIn ? (
           <Avatar name={user?.name} image={{ src: user?.picture }} />
         ) : (
@@ -89,6 +91,17 @@ const Header = ({ theme = "light" }: HeaderProps) => {
             onClick={() => onClickLogin?.()}
           >
             {t("auth.login")}
+          </Button>
+        )}
+
+        {/* if loggedin, show create post button */}
+        {isLoggedIn && (
+          <Button
+            appearance="primary"
+            shape="circular"
+            onClick={onClickCreatePost}
+          >
+            {t("header.button.create.post")}
           </Button>
         )}
       </div>

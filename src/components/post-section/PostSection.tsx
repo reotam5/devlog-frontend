@@ -1,101 +1,83 @@
 import { Avatar, Button } from "@fluentui/react-components";
-import { ChatEmpty20Regular, ChevronDown20Regular, ChevronUp20Regular, Heart20Regular } from "@fluentui/react-icons";
-import { useState } from "react";
+import {
+  ChatEmpty20Regular,
+  ChevronDown20Regular,
+  ChevronUp20Regular,
+  Heart20Regular,
+} from "@fluentui/react-icons";
 import { useTranslation } from "react-i18next";
+import type { Log } from "../../helpers/graphql/generated/graphql";
 import MarkdownEditor from "../markdown-editor/MarkdownEditor";
 import MarkdownViewer from "../markdown-viewer/MarkdownViewer";
-import ReplyItem, { type IReplyItem } from "../reply-item/ReplyItem";
+import ReplyItem from "../reply-item/ReplyItem";
 import { useStyles } from "./PostSection.style";
-
-export interface IPostSection {
-  content: string;
-  username: string;
-  userImage?: string;
-  createdAt: string;
-  replyCount?: number;
-}
+import { usePostSection } from "./usePostSection";
 
 interface PostSectionProps {
-  section: IPostSection;
+  log: Log;
 }
 
-const PostSection = ({
-  section
-}: PostSectionProps) => {
-
-  const {
-    content,
-    username,
-    userImage,
-    createdAt,
-    replyCount,
-  } = section;
+const PostSection = ({ log }: PostSectionProps) => {
+  const { content, updatedAt, user, commentCount } = log;
+  const username = user?.name || "Unknown User";
+  const userImage = user?.picture || "";
 
   const classes = useStyles();
   const { t } = useTranslation();
-  const [showReplies, setShowReplies] = useState(false);
-  const [showReplyInput, setShowReplyInput] = useState(false);
-
-  const dummyReplies: IReplyItem[] = [
-    {
-      content: "This is a reply",
-      createdAt: "2023-10-01T12:00:00Z",
-      username: "reply_user_1",
-      userImage: "",
-    },
-    {
-      content: "This is another reply",
-      createdAt: "2023-10-02T15:30:00Z",
-      username: "reply_user_2",
-    },
-    {
-      content: "Yet another reply",
-      createdAt: "2023-10-03T09:45:00Z",
-      username: "reply_user_3",
-    },
-    {
-      content: "More replies here",
-      createdAt: "2023-10-04T18:20:00Z",
-      username: "reply_user_4",
-    }
-  ];
+  const {
+    setShowReplies,
+    setShowReplyInput,
+    showReplies,
+    showReplyInput,
+    comments,
+    totalCommentCount,
+    onClickReply,
+  } = usePostSection(log.id.toString());
 
   return (
     <div className={classes.container}>
       <div className={classes.authorInfo}>
-        <Avatar className={classes.avatar} name={username} image={{ src: userImage }} size={36} />
+        <Avatar
+          className={classes.avatar}
+          name={username}
+          image={{ src: userImage }}
+          size={36}
+        />
         <span className={classes.username}>{username}</span>
-        <span className={classes.date}>{createdAt && (new Date(createdAt))?.toLocaleDateString()}</span>
+        <span className={classes.date}>
+          {updatedAt && new Date(updatedAt)?.toLocaleDateString()}
+        </span>
       </div>
       <div className={classes.content}>
-        <MarkdownViewer>
-          {content}
-        </MarkdownViewer>
+        <MarkdownViewer>{content}</MarkdownViewer>
       </div>
       <div className={classes.actions}>
         <div className={classes.actionsTop}>
           <Button appearance="transparent" icon={<Heart20Regular />} />
-          <Button appearance="transparent" icon={<ChatEmpty20Regular />} onClick={() => setShowReplyInput(prev => !prev)} />
-          {replyCount && replyCount > 0 && (
+          <Button
+            appearance="transparent"
+            icon={<ChatEmpty20Regular />}
+            onClick={() => setShowReplyInput((prev) => !prev)}
+          />
+          {(commentCount > 0 || totalCommentCount > 0) && (
             <Button
               className={classes.replyToggle}
               appearance="transparent"
-              icon={showReplies ? <ChevronUp20Regular /> : <ChevronDown20Regular />}
+              icon={
+                showReplies ? <ChevronUp20Regular /> : <ChevronDown20Regular />
+              }
               onClick={() => setShowReplies(!showReplies)}
             >
-              {
-                showReplies
-                  ? t('page.post.reply.toggle.off')
-                  : t('page.post.reply.toggle.on', { count: replyCount })
-              }
+              {showReplies
+                ? t("page.post.reply.toggle.off")
+                : t("page.post.reply.toggle.on", { count: commentCount })}
             </Button>
           )}
         </div>
 
-
         {showReplies && (
           <div className={classes.replies}>
-            {dummyReplies.map((reply, index) => (
+            {comments.map((reply, index) => (
               <ReplyItem key={index} reply={reply} />
             ))}
           </div>
@@ -103,12 +85,16 @@ const PostSection = ({
 
         {(showReplyInput || showReplies) && (
           <div className={classes.replyInput}>
-            <MarkdownEditor />
+            <MarkdownEditor
+              buttonText={t("page.post.button.reply")}
+              placeholder={t("page.post.reply.placeholder")}
+              onClickSubmit={onClickReply}
+            />
           </div>
         )}
       </div>
     </div>
-  )
-}
+  );
+};
 
 export default PostSection;

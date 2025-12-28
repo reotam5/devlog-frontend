@@ -1,12 +1,15 @@
-import { createFileRoute } from '@tanstack/react-router'
-import PostPage from '../components/post-page/PostPage'
+import { createFileRoute } from "@tanstack/react-router";
+import PageLayout from "../components/page-layout/PageLayout";
+import PostPage from "../components/post-page/PostPage";
 
-export const Route = createFileRoute('/log/$log_id')({
+export const Route = createFileRoute("/log/$log_id")({
   component: RouteComponent,
-})
+});
 
 function RouteComponent() {
   return (
-    <PostPage />
-  )
+    <PageLayout>
+      <PostPage />
+    </PageLayout>
+  );
 }

@@ -3,6 +3,7 @@ import { makeStyles, tokens } from "@fluentui/react-components";
 export const useStyles = makeStyles({
   container: {
     height: "fit-content",
+    paddingTop: "24px",
   },
   header: {
     display: "flex",
@@ -52,23 +53,54 @@ export const useStyles = makeStyles({
     gap: "24px",
     marginTop: "32px",
 
-    '@media (max-width: 992px)': {
+    "@media (max-width: 992px)": {
       gridTemplateColumns: "1fr",
-    }
+    },
+  },
+  noPosts: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    backgroundColor: tokens.colorNeutralBackground1,
+    padding: "36px",
+    borderRadius: tokens.borderRadiusMedium,
+    border: `1px solid ${tokens.colorNeutralStroke3}`,
+  },
+  noPostsTitle: {
+    color: tokens.colorNeutralForeground4,
+    fontSize: "18px",
+  },
+  noPostImage: {
+    maxWidth: "400px",
+    height: "auto",
+    margin: "0 auto",
   },
   main: {
-    borderRadius: tokens.borderRadiusSmall,
+    display: "flex",
+    flexDirection: "column",
+    gap: "24px",
+  },
+  postSection: {
     backgroundColor: tokens.colorNeutralBackground1,
+    borderRadius: tokens.borderRadiusSmall,
+    border: `1px solid ${tokens.colorNeutralStroke3}`,
+  },
+  editor: {
+    backgroundColor: tokens.colorNeutralBackground1,
+    borderRadius: tokens.borderRadiusSmall,
+    border: `1px solid ${tokens.colorNeutralStroke3}`,
+    padding: "5px 5px 0px 5px",
   },
   side: {
     backgroundColor: tokens.colorNeutralBackground1,
+    border: `1px solid ${tokens.colorNeutralStroke3}`,
     height: "fit-content",
     position: "sticky",
     top: "24px",
 
-    '@media (max-width: 992px)': {
+    "@media (max-width: 992px)": {
       position: "static",
       top: "auto",
-    }
+    },
   },
 });

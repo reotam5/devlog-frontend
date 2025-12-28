@@ -1,7 +1,11 @@
 import { Avatar } from "@fluentui/react-components";
+import { useTranslation } from "react-i18next";
+import Illustration from "../../assets/new-post.png";
+import MarkdownEditor from "../markdown-editor/MarkdownEditor";
 import PostAuthorCard from "../post-author-card/PostAuthorCard";
-import PostSection, { type IPostSection } from "../post-section/PostSection";
+import PostSection from "../post-section/PostSection";
 import { useStyles } from "./PostPage.style";
+import { usePostPage } from "./usePostPage";
 
 interface PostPageProps {
   emoji?: string;
@@ -14,23 +18,22 @@ interface PostPageProps {
   onClickFollow?: () => void;
 
   updatedAt?: string;
-
-  sections?: IPostSection[];
 }
 
-const PostPage = ({
-  emoji,
-  title,
-  username,
-  userImage,
-  userBio,
-  updatedAt,
-  sections,
-
-  onClickAuthor,
-  onClickFollow,
-}: PostPageProps) => {
+const PostPage = ({ onClickAuthor, onClickFollow }: PostPageProps) => {
   const classes = useStyles();
+  const { t } = useTranslation();
+  const {
+    emoji,
+    title,
+    logs,
+    username,
+    userImage,
+    updatedAt,
+    bio,
+    canCreateLog,
+    onClickCreateLog,
+  } = usePostPage();
 
   return (
     <div className={classes.container}>
@@ -39,26 +42,56 @@ const PostPage = ({
         <div className={classes.info}>
           <h1 className={classes.title}>{title}</h1>
           <div className={classes.userInfo}>
-            <div className={classes.date}>{updatedAt && (new Date(updatedAt))?.toLocaleDateString()}</div>
-            <Avatar className={classes.avatar} name={username} image={{ src: userImage }} size={24} onClick={() => onClickAuthor?.()} />
-            <span className={classes.username} tabIndex={0} onClick={() => onClickAuthor?.()}>{username}</span>
+            <div className={classes.date}>
+              {updatedAt && new Date(updatedAt)?.toLocaleDateString()}
+            </div>
+            <Avatar
+              className={classes.avatar}
+              name={username}
+              image={{ src: userImage }}
+              size={24}
+              onClick={() => onClickAuthor?.()}
+            />
+            <span
+              className={classes.username}
+              tabIndex={0}
+              onClick={() => onClickAuthor?.()}
+            >
+              {username}
+            </span>
           </div>
         </div>
       </div>
 
       <div className={classes.content}>
         <div className={classes.main}>
-          {sections?.map((section, index) => (
-            <PostSection
-              key={index}
-              section={section}
-            />
+          {logs?.map((log, index) => (
+            <div className={classes.postSection} key={index}>
+              <PostSection log={log} />
+            </div>
           ))}
+          {canCreateLog && logs.length === 0 && (
+            <div className={classes.noPosts}>
+              <div className={classes.noPostsTitle}>
+                {t("page.post.title.first")}
+              </div>
+              <img className={classes.noPostImage} src={Illustration} />
+            </div>
+          )}
+          {canCreateLog && (
+            <div className={classes.editor}>
+              <MarkdownEditor
+                buttonText={t("page.post.button.post")}
+                onClickSubmit={onClickCreateLog}
+                placeholder={t("page.post.editor.placeholder")}
+              />
+            </div>
+          )}
         </div>
         <div className={classes.side}>
           <PostAuthorCard
             username={username}
-            bio={userBio}
+            bio={bio || ""}
             userImage={userImage}
             onClickFollow={onClickFollow}
             onClickAuthor={onClickAuthor}
@@ -66,7 +99,7 @@ const PostPage = ({
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
 export default PostPage;

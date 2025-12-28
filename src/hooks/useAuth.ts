@@ -1,8 +1,11 @@
+import { useQuery } from "@apollo/client/react";
 import { useAuth0 } from "@auth0/auth0-react";
 import { useCallback } from "react";
+import { meQuery } from "../helpers/graphql/queries";
 
 export const useAuth = () => {
-  const { loginWithRedirect, isAuthenticated, user } = useAuth0();
+  const { loginWithRedirect, isAuthenticated } = useAuth0();
+  const { data } = useQuery(meQuery, { skip: !isAuthenticated });
 
   return {
     login: useCallback(async () => {
@@ -13,7 +16,7 @@ export const useAuth = () => {
         },
       });
     }, [loginWithRedirect]),
-    isLoggedIn: isAuthenticated,
-    user,
+    isLoggedIn: isAuthenticated && !!data?.me,
+    user: data?.me,
   };
 };
