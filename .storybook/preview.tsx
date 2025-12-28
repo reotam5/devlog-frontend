@@ -1,7 +1,8 @@
-import { FluentProvider, webLightTheme } from '@fluentui/react-components';
-import type { Preview } from '@storybook/react-vite';
-import '../src/i18n';
-import '../src/index.css';
+import { FluentProvider, webLightTheme } from "@fluentui/react-components";
+import type { Preview } from "@storybook/react-vite";
+import { ApolloClientProvider } from "../src/helpers/apollo-links";
+import "../src/i18n";
+import "../src/index.css";
 
 const preview: Preview = {
   parameters: {
@@ -16,16 +17,18 @@ const preview: Preview = {
       // 'todo' - show a11y violations in the test UI only
       // 'error' - fail CI on a11y violations
       // 'off' - skip a11y checks entirely
-      test: 'todo'
-    }
+      test: "todo",
+    },
   },
   decorators: [
     (Story) => (
-      <FluentProvider theme={webLightTheme}>
-        <Story />
-      </FluentProvider>
+      <ApolloClientProvider>
+        <FluentProvider theme={webLightTheme}>
+          <Story />
+        </FluentProvider>
+      </ApolloClientProvider>
     ),
-  ]
+  ],
 };
 
 export default preview;
