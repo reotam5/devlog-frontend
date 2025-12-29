@@ -3,6 +3,7 @@ import {
   ChatEmpty20Regular,
   ChevronDown20Regular,
   ChevronUp20Regular,
+  Heart20Color,
   Heart20Regular,
 } from "@fluentui/react-icons";
 import { useTranslation } from "react-i18next";
@@ -32,7 +33,9 @@ const PostSection = ({ log }: PostSectionProps) => {
     comments,
     totalCommentCount,
     onClickReply,
-  } = usePostSection(log.id.toString());
+    onClickLike,
+    liked,
+  } = usePostSection(log.id.toString(), log.isLikedByCurrentUser);
 
   return (
     <div className={classes.container}>
@@ -53,7 +56,11 @@ const PostSection = ({ log }: PostSectionProps) => {
       </div>
       <div className={classes.actions}>
         <div className={classes.actionsTop}>
-          <Button appearance="transparent" icon={<Heart20Regular />} />
+          <Button
+            appearance="transparent"
+            icon={liked ? <Heart20Color /> : <Heart20Regular />}
+            onClick={onClickLike}
+          />
           <Button
             appearance="transparent"
             icon={<ChatEmpty20Regular />}

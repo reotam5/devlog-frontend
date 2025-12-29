@@ -11,7 +11,7 @@ export const useProfilePage = () => {
     },
   });
 
-  const { data: postsByUser } = useQuery(postsByUserQuery, {
+  const { data: postsByUser, loading } = useQuery(postsByUserQuery, {
     skip: !user_id,
     variables: {
       userId: user_id,
@@ -26,5 +26,6 @@ export const useProfilePage = () => {
     picture: userData?.user?.picture,
 
     posts: postsByUser?.postByUser ?? [],
+    isLoadingPosts: loading,
   };
 };

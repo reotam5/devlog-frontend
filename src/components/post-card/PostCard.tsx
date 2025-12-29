@@ -12,21 +12,21 @@ interface PostCardProps {
 
 const PostCard = ({ hideAuthor = false, post }: PostCardProps) => {
   const classes = useStyles();
-  const { onClickPostCard, onClickUser } = usePostCard();
+  const { onClickPostCard, onClickUser } = usePostCard(
+    post?.id.toString(),
+    post?.user?.id || ""
+  );
 
   return (
     <div className={classes.postCard}>
-      <div
-        className={classes.emoji}
-        onClick={() => onClickPostCard?.(post.id.toString())}
-      >
+      <div className={classes.emoji} onClick={() => onClickPostCard?.()}>
         {post?.emoji}
       </div>
 
       <div className={classes.content}>
         <h3
           className={classes.title}
-          onClick={() => onClickPostCard?.(post.id.toString())}
+          onClick={() => onClickPostCard?.()}
           tabIndex={0}
         >
           {post?.title}
@@ -38,14 +38,14 @@ const PostCard = ({ hideAuthor = false, post }: PostCardProps) => {
               name={post?.user?.name}
               image={{ src: post?.user?.picture }}
               size={24}
-              onClick={() => onClickUser?.(post.user?.id || "")}
+              onClick={() => onClickUser?.()}
             />
           )}
           <div className={classes.metatext}>
             {!hideAuthor && (
               <span
                 className={classes.authorName}
-                onClick={() => onClickUser?.(post.user?.id || "")}
+                onClick={() => onClickUser?.()}
                 tabIndex={0}
               >
                 {post?.user?.name}
@@ -53,10 +53,10 @@ const PostCard = ({ hideAuthor = false, post }: PostCardProps) => {
             )}
             <span>{formatRelativeTime(post?.updatedAt)}</span>
             <span>
-              <Heart12Regular /> {0}
+              <Heart12Regular /> {post?.likeCount}
             </span>
             <span>
-              <ChatEmpty12Regular /> {0}
+              <ChatEmpty12Regular /> {post?.logAndCommentCount}
             </span>
           </div>
         </div>

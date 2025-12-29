@@ -12,6 +12,8 @@ export const createLogMutation = graphql(`
   mutation CreateLog($createLogInput: CreateLogInput!) {
     createLog(createLogInput: $createLogInput) {
       commentCount
+      isLikedByCurrentUser
+      likeCount
       content
       createdAt
       id
@@ -37,6 +39,14 @@ export const createCommentMutation = graphql(`
         name
         picture
       }
+    }
+  }
+`);
+
+export const likeLogMutation = graphql(`
+  mutation ToggleLikeLog($logId: Int!) {
+    toggleLikeLog(logId: $logId) {
+      id
     }
   }
 `);

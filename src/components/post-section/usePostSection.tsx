@@ -1,10 +1,13 @@
 import { useMutation, useQuery } from "@apollo/client/react";
 import { useCallback, useState } from "react";
 import type { CommentByLogQuery } from "../../helpers/graphql/generated/graphql";
-import { createCommentMutation } from "../../helpers/graphql/mutations";
+import {
+  createCommentMutation,
+  likeLogMutation,
+} from "../../helpers/graphql/mutations";
 import { commentsQuery } from "../../helpers/graphql/queries";
 
-export const usePostSection = (log_id: string) => {
+export const usePostSection = (log_id: string, initialLiked: boolean) => {
   const [showReplies, setShowReplies] = useState(false);
   const [showReplyInput, setShowReplyInput] = useState(false);
   const { data, updateQuery } = useQuery(commentsQuery, {
@@ -17,6 +20,8 @@ export const usePostSection = (log_id: string) => {
     },
   });
   const [createCommentMutationFunction] = useMutation(createCommentMutation);
+  const [likeLogMutationFunction] = useMutation(likeLogMutation);
+  const [liked, setLiked] = useState(initialLiked);
 
   return {
     showReplies,
@@ -61,5 +66,14 @@ export const usePostSection = (log_id: string) => {
       },
       [createCommentMutationFunction, log_id, updateQuery]
     ),
+    onClickLike: useCallback(() => {
+      likeLogMutationFunction({
+        variables: {
+          logId: Number(log_id),
+        },
+      });
+      setLiked((prev) => !prev);
+    }, [likeLogMutationFunction, log_id]),
+    liked,
   };
 };

@@ -1,5 +1,6 @@
 import { Avatar, Button, Tab, TabList } from "@fluentui/react-components";
 import { useTranslation } from "react-i18next";
+import PostCardSkeleton from "../post-card-skeleton/PostCardSkeleton";
 import PostCard from "../post-card/PostCard";
 import { useStyles } from "./ProfilePage.style";
 import { useProfilePage } from "./useProfilePage";
@@ -7,7 +8,7 @@ import { useProfilePage } from "./useProfilePage";
 const ProfilePage = () => {
   const classes = useStyles();
   const { t } = useTranslation();
-  const { bio, name, picture, posts } = useProfilePage();
+  const { bio, name, picture, posts, isLoadingPosts } = useProfilePage();
 
   return (
     <div className={classes.container}>
@@ -40,9 +41,13 @@ const ProfilePage = () => {
         </TabList>
       </div>
       <div className={classes.postsContainer}>
-        {posts.map((post, index) => (
-          <PostCard key={index} hideAuthor post={post} />
-        ))}
+        {isLoadingPosts
+          ? Array.from({ length: 6 }).map((_, index) => (
+              <PostCardSkeleton key={index} />
+            ))
+          : posts.map((post, index) => (
+              <PostCard key={index} hideAuthor post={post} />
+            ))}
       </div>
     </div>
   );

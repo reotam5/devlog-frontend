@@ -33,6 +33,8 @@ export const postQuery = graphql(`
       totalCount
       logs {
         commentCount
+        isLikedByCurrentUser
+        likeCount
         content
         createdAt
         id
@@ -86,6 +88,27 @@ export const postsByUserQuery = graphql(`
       id
       title
       updatedAt
+      likeCount
+      logAndCommentCount
+    }
+  }
+`);
+
+export const allPostsQuery = graphql(`
+  query Posts {
+    posts {
+      createdAt
+      emoji
+      id
+      likeCount
+      logAndCommentCount
+      title
+      updatedAt
+      user {
+        id
+        name
+        picture
+      }
     }
   }
 `);

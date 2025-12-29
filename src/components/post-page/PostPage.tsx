@@ -8,20 +8,7 @@ import PostSection from "../post-section/PostSection";
 import { useStyles } from "./PostPage.style";
 import { usePostPage } from "./usePostPage";
 
-interface PostPageProps {
-  emoji?: string;
-  title?: string;
-
-  userImage?: string;
-  username?: string;
-  userBio?: string;
-  onClickAuthor?: () => void;
-  onClickFollow?: () => void;
-
-  updatedAt?: string;
-}
-
-const PostPage = ({ onClickAuthor, onClickFollow }: PostPageProps) => {
+const PostPage = () => {
   const classes = useStyles();
   const { t } = useTranslation();
   const {
@@ -36,6 +23,7 @@ const PostPage = ({ onClickAuthor, onClickFollow }: PostPageProps) => {
     isErrorPage,
     isLoadingPage,
     onClickCreateLog,
+    onClickUser,
   } = usePostPage();
 
   if (isErrorPage) {
@@ -90,7 +78,7 @@ const PostPage = ({ onClickAuthor, onClickFollow }: PostPageProps) => {
                 name={username}
                 image={{ src: userImage }}
                 size={24}
-                onClick={() => onClickAuthor?.()}
+                onClick={() => onClickUser?.()}
               />
             )}
 
@@ -105,7 +93,7 @@ const PostPage = ({ onClickAuthor, onClickFollow }: PostPageProps) => {
               <span
                 className={classes.username}
                 tabIndex={0}
-                onClick={() => onClickAuthor?.()}
+                onClick={() => onClickUser?.()}
               >
                 {username}
               </span>
@@ -166,8 +154,8 @@ const PostPage = ({ onClickAuthor, onClickFollow }: PostPageProps) => {
               username={username}
               bio={bio || ""}
               userImage={userImage}
-              onClickFollow={onClickFollow}
-              onClickAuthor={onClickAuthor}
+              onClickFollow={() => {}}
+              onClickAuthor={onClickUser}
             />
           )}
         </div>

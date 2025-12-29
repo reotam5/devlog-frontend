@@ -42,10 +42,12 @@ export const useStyles = makeStyles({
   },
   avatar: {
     marginLeft: "8px",
+    cursor: "pointer",
   },
   username: {
     color: tokens.colorNeutralForeground3,
     fontSize: "15px",
+    cursor: "pointer",
   },
   content: {
     display: "grid",

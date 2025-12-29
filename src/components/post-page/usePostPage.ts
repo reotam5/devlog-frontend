@@ -1,4 +1,5 @@
 import { useMutation, useQuery } from "@apollo/client/react";
+import { useNavigate } from "@tanstack/react-router";
 import { useCallback } from "react";
 import type { PostQuery } from "../../helpers/graphql/generated/graphql";
 import { createLogMutation } from "../../helpers/graphql/mutations";
@@ -7,6 +8,7 @@ import { useAuth } from "../../hooks/useAuth";
 import { Route } from "../../routes/log.$log_id";
 
 export const usePostPage = () => {
+  const navigate = useNavigate();
   const { user } = useAuth();
   const { log_id } = Route.useParams();
   const { data, loading, error, updateQuery } = useQuery(postQuery, {
@@ -37,6 +39,10 @@ export const usePostPage = () => {
     logs: data?.logByPost?.logs ?? [],
 
     canCreateLog: user?.id === data?.post?.user?.id,
+
+    onClickUser: useCallback(() => {
+      navigate({ to: `/user/${data?.post?.user?.id}` });
+    }, [data?.post?.user?.id, navigate]),
 
     onClickCreateLog: useCallback(
       async (content: string) => {
