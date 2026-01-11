@@ -15,6 +15,7 @@ export const useStyles = makeStyles({
     backgroundColor: "transparent",
     borderRadius: "0px !important",
     borderBottom: `1px solid ${tokens.colorNeutralStroke2}`,
+    flexWrap: "wrap",
   },
   contentEditable: {},
   footer: {

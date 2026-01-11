@@ -4,6 +4,7 @@ export const useStyles = makeStyles({
   container: {
     height: "fit-content",
     paddingTop: "24px",
+    paddingBottom: "48px",
   },
   header: {
     display: "flex",
