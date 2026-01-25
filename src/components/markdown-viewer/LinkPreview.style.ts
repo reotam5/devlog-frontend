@@ -3,33 +3,42 @@ import { makeStyles, tokens } from "@fluentui/react-components";
 export const useStyles = makeStyles({
     card: {
         width: "100%",
-        maxWidth: "600px",
+        maxWidth: "min(600px, 100%)",
+        minWidth: "0",
         margin: "0",
         cursor: "pointer",
         display: "flex",
         flexDirection: "column",
         padding: "0",
         overflow: "hidden",
+        boxSizing: "border-box",
         ":hover": {
             backgroundColor: tokens.colorNeutralBackground1Hover,
         },
     },
     imageContainer: {
         width: "100%",
+        minWidth: "0",
+        maxWidth: "100%",
         overflow: "hidden",
         backgroundColor: tokens.colorNeutralBackground3,
     },
     image: {
         width: "100%",
+        maxWidth: "100%",
+        minWidth: "0",
         height: "auto",
         display: "block",
         margin: "0",
+        objectFit: "cover",
     },
     content: {
         padding: "12px",
         display: "flex",
         flexDirection: "column",
         gap: "4px",
+        minWidth: "0",
+        maxWidth: "100%",
     },
     title: {
         fontWeight: 600,
@@ -56,7 +65,8 @@ export const useStyles = makeStyles({
     },
     skeleton: {
         width: "100%",
-        maxWidth: "600px",
+        maxWidth: "min(600px, 100%)",
+        minWidth: "0",
         height: "200px",
         margin: "0",
     },

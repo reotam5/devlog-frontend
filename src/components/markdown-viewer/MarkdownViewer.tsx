@@ -6,7 +6,7 @@ import { LinkPreview } from "./LinkPreview";
 
 const MarkdownViewer: React.FC<{ children: string }> = ({ children }) => {
   return (
-    <div className="prose prose-sm dark:prose-invert max-w-none">
+    <div className="prose prose-sm dark:prose-invert max-w-none" style={{ overflowX: 'hidden', width: '100%', minWidth: 0 }}>
       <Markdown
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[rehypeRaw, rehypeSanitize]}

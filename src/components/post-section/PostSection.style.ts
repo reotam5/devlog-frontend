@@ -27,7 +27,10 @@ export const useStyles = makeStyles({
     fontSize: "0.8rem",
     color: tokens.colorNeutralForeground3,
   },
-  content: {},
+  content: {
+    overflowX: "hidden",
+    width: "100%",
+  },
   actions: {},
   actionsTop: {
     display: "flex",

@@ -88,6 +88,7 @@ export const useStyles = makeStyles({
     display: "flex",
     flexDirection: "column",
     gap: "24px",
+    minWidth: '0px'
   },
   postSection: {
     backgroundColor: tokens.colorNeutralBackground1,

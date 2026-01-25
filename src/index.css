@@ -3,6 +3,23 @@
 
 @layer components {
 
+    /* Link Preview Cards - Ensure proper width constraints */
+    .prose ul,
+    .prose ol {
+        min-width: 0;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .prose li {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .prose li>div[role="group"] {
+        min-width: 0;
+        max-width: 100%;
+    }
 
     /* Viewer Checkboxes */
     .prose li:has(input[type="checkbox"]) {
