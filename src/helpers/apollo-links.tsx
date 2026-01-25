@@ -13,13 +13,13 @@ const httpLink = new HttpLink({
 });
 
 export const ApolloClientProvider: FC<PropsWithChildren> = ({ children }) => {
-  const { getAccessTokenSilently, getAccessTokenWithPopup } = useAuth0();
+  const { getAccessTokenSilently } = useAuth0();
   const authLink = new SetContextLink(async ({ headers }) => {
     let accessToken = null;
     try {
       accessToken = await getAccessTokenSilently({ authorizationParams });
     } catch {
-      accessToken = await getAccessTokenWithPopup({ authorizationParams });
+      // accessToken = await getAccessTokenWithPopup({ authorizationParams });
     }
 
     return {

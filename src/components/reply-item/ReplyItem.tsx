@@ -1,7 +1,7 @@
-import { Avatar } from "@fluentui/react-components";
 import type { Comment } from "../../helpers/graphql/generated/graphql";
 import MarkdownViewer from "../markdown-viewer/MarkdownViewer";
 import { useStyles } from "./ReplyItem.style";
+import PositionedAvatar from "../positioned-avatar/PositionedAvatar";
 
 interface ReplyItemProps {
   reply: Comment;
@@ -16,10 +16,13 @@ const ReplyItem = ({ reply }: ReplyItemProps) => {
   return (
     <div className={classes.container}>
       <div className={classes.avatarContainer}>
-        <Avatar
+        <PositionedAvatar
           className={classes.avatar}
           name={username}
-          image={{ src: userImage }}
+          src={userImage}
+          positionX={user?.avatarPositionX}
+          positionY={user?.avatarPosition}
+          scale={user?.avatarScale}
           size={32}
         />
         <div className={classes.verticalLine} />

@@ -39,5 +39,9 @@ export const useStyles = makeStyles({
     display: 'flex',
     alignItems: 'center',
     gap: '1rem',
+  },
+
+  avatar: {
+    cursor: "pointer",
   }
 });

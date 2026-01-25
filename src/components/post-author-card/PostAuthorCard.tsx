@@ -1,10 +1,14 @@
-import { Avatar, Button } from "@fluentui/react-components";
+import { Button } from "@fluentui/react-components";
 import { useTranslation } from "react-i18next";
 import { useStyles } from "./PostAuthorCard.style";
+import PositionedAvatar from "../positioned-avatar/PositionedAvatar";
 
 interface PostAuthorCardProps {
   username?: string,
   userImage?: string,
+  avatarPosition?: number | null,
+  avatarPositionX?: number | null,
+  avatarScale?: number | null,
   bio?: string,
 
   onClickAuthor?: () => void;
@@ -15,6 +19,9 @@ const PostAuthorCard = ({
   username,
   bio,
   userImage,
+  avatarPosition,
+  avatarPositionX,
+  avatarScale,
 
   onClickFollow,
   onClickAuthor,
@@ -25,7 +32,16 @@ const PostAuthorCard = ({
   return (
     <div className={classes.container}>
       <div className={classes.header}>
-        <Avatar className={classes.avatar} name={username} image={{ src: userImage }} size={56} onClick={() => onClickAuthor?.()} />
+        <PositionedAvatar
+          className={classes.avatar}
+          name={username}
+          src={userImage}
+          positionX={avatarPositionX}
+          positionY={avatarPosition}
+          scale={avatarScale}
+          size={56}
+          onClick={() => onClickAuthor?.()}
+        />
         <div className={classes.info}>
           <h3 className={classes.username} tabIndex={0} onClick={() => onClickAuthor?.()}>{username}</h3>
           <div className={classes.actions}>

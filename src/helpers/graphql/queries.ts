@@ -11,6 +11,14 @@ export const meQuery = graphql(`
       updatedAt
       username
       bio
+      banner
+      bannerPosition
+      bannerPositionX
+      bannerPositionX
+      bannerScale
+      avatarPosition
+      avatarPositionX
+      avatarScale
     }
   }
 `);
@@ -22,11 +30,18 @@ export const postQuery = graphql(`
       id
       title
       updatedAt
+      tags {
+        id
+        name
+      }
       user {
         id
         name
         picture
         bio
+        avatarPosition
+        avatarPositionX
+        avatarScale
       }
     }
     logByPost(findLogByPostInput: $findLogByPostInput) {
@@ -43,6 +58,9 @@ export const postQuery = graphql(`
           id
           name
           picture
+          avatarPosition
+          avatarPositionX
+          avatarScale
         }
       }
     }
@@ -61,6 +79,9 @@ export const commentsQuery = graphql(`
           id
           name
           picture
+          avatarPosition
+          avatarPositionX
+          avatarScale
         }
       }
       totalCount
@@ -76,6 +97,13 @@ export const userQuery = graphql(`
       name
       picture
       username
+      banner
+      bannerPosition
+      bannerPositionX
+      bannerScale
+      avatarPosition
+      avatarPositionX
+      avatarScale
     }
   }
 `);
@@ -88,6 +116,10 @@ export const postsByUserQuery = graphql(`
       id
       title
       updatedAt
+      tags {
+        id
+        name
+      }
       likeCount
       logAndCommentCount
     }
@@ -104,11 +136,27 @@ export const allPostsQuery = graphql(`
       logAndCommentCount
       title
       updatedAt
+      tags {
+        id
+        name
+      }
       user {
         id
         name
         picture
+        avatarPosition
+        avatarPositionX
+        avatarScale
       }
+    }
+  }
+`);
+
+export const tagsQuery = graphql(`
+  query Tags {
+    tags {
+      id
+      name
     }
   }
 `);

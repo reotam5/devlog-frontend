@@ -1,5 +1,4 @@
 import {
-  Avatar,
   Button,
   Menu,
   MenuButton,
@@ -16,7 +15,9 @@ import {
 import { useTranslation } from "react-i18next";
 import logo from "../../assets/logo.png";
 import { useStyles } from "./Header.style";
+import PositionedAvatar from "../positioned-avatar/PositionedAvatar";
 import { useHeaderComponent } from "./useHeaderComponent";
+import CreatePostDialog from "../create-post-dialog/CreatePostDialog";
 
 interface HeaderProps {
   theme?: "light" | "dark";
@@ -34,6 +35,8 @@ const Header = ({ theme = "light" }: HeaderProps) => {
     isLoggedIn,
     user,
     onClickAvatar,
+    isCreatePostOpen,
+    onCloseCreatePost
   } = useHeaderComponent();
 
   return (
@@ -84,9 +87,14 @@ const Header = ({ theme = "light" }: HeaderProps) => {
 
         {/* if loggedin, show avatar else show login button */}
         {isLoggedIn ? (
-          <Avatar
-            name={user?.name}
-            image={{ src: user?.picture }}
+          <PositionedAvatar
+            className={classes.avatar}
+            name={user?.name ?? ""}
+            src={user?.picture}
+            positionX={user?.avatarPositionX}
+            positionY={user?.avatarPosition}
+            scale={user?.avatarScale}
+            size={24}
             onClick={onClickAvatar}
           />
         ) : (
@@ -101,13 +109,19 @@ const Header = ({ theme = "light" }: HeaderProps) => {
 
         {/* if loggedin, show create post button */}
         {isLoggedIn && (
-          <Button
-            appearance="primary"
-            shape="circular"
-            onClick={onClickCreatePost}
-          >
-            {t("header.button.create.post")}
-          </Button>
+          <>
+            <Button
+              appearance="primary"
+              shape="circular"
+              onClick={onClickCreatePost}
+            >
+              {t("header.button.create.post")}
+            </Button>
+            <CreatePostDialog
+              open={isCreatePostOpen}
+              onOpenChange={(open) => !open && onCloseCreatePost()}
+            />
+          </>
         )}
       </div>
     </header>

@@ -1,4 +1,4 @@
-import { Avatar, Button } from "@fluentui/react-components";
+import { Button } from "@fluentui/react-components";
 import {
   ChatEmpty20Regular,
   ChevronDown20Regular,
@@ -13,6 +13,7 @@ import MarkdownViewer from "../markdown-viewer/MarkdownViewer";
 import ReplyItem from "../reply-item/ReplyItem";
 import { useStyles } from "./PostSection.style";
 import { usePostSection } from "./usePostSection";
+import PositionedAvatar from "../positioned-avatar/PositionedAvatar";
 
 interface PostSectionProps {
   log: Log;
@@ -40,10 +41,13 @@ const PostSection = ({ log }: PostSectionProps) => {
   return (
     <div className={classes.container}>
       <div className={classes.authorInfo}>
-        <Avatar
+        <PositionedAvatar
           className={classes.avatar}
           name={username}
-          image={{ src: userImage }}
+          src={userImage}
+          positionX={user?.avatarPositionX}
+          positionY={user?.avatarPosition}
+          scale={user?.avatarScale}
           size={36}
         />
         <span className={classes.username}>{username}</span>

@@ -1,12 +1,13 @@
 import { useAuth0 } from "@auth0/auth0-react";
 import { useNavigate } from "@tanstack/react-router";
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 import { useAuth } from "../../hooks/useAuth";
 
 export const useHeaderComponent = () => {
   const navigate = useNavigate();
   const { isAuthenticated } = useAuth0();
   const { login, user } = useAuth();
+  const [isCreatePostOpen, setIsCreatePostOpen] = useState(false);
 
   return {
     onClickLogin: useCallback(async () => {
@@ -22,8 +23,12 @@ export const useHeaderComponent = () => {
       navigate({ to: "/" });
     }, [navigate]),
     onClickCreatePost: useCallback(() => {
-      navigate({ to: "/log/new" });
-    }, [navigate]),
+      setIsCreatePostOpen(true);
+    }, []),
+    onCloseCreatePost: useCallback(() => {
+      setIsCreatePostOpen(false);
+    }, []),
+    isCreatePostOpen,
     onClickAvatar: useCallback(() => {
       navigate({ to: `/user/${user?.id}` });
     }, [navigate, user]),

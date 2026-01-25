@@ -1,9 +1,9 @@
-import { Avatar } from "@fluentui/react-components";
 import { ChatEmpty12Regular, Heart12Regular } from "@fluentui/react-icons";
 import { formatRelativeTime } from "../../helpers/dayjs";
 import type { Post } from "../../helpers/graphql/generated/graphql";
 import { useStyles } from "./PostCard.style";
 import { usePostCard } from "./usePostCard";
+import PositionedAvatar from "../positioned-avatar/PositionedAvatar";
 
 interface PostCardProps {
   post: Post;
@@ -33,10 +33,13 @@ const PostCard = ({ hideAuthor = false, post }: PostCardProps) => {
         </h3>
         <div className={classes.meta}>
           {!hideAuthor && (
-            <Avatar
+            <PositionedAvatar
               className={classes.avatar}
               name={post?.user?.name}
-              image={{ src: post?.user?.picture }}
+              src={post?.user?.picture}
+              positionX={post?.user?.avatarPositionX}
+              positionY={post?.user?.avatarPosition}
+              scale={post?.user?.avatarScale}
               size={24}
               onClick={() => onClickUser?.()}
             />
