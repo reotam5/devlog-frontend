@@ -23,7 +23,6 @@ const SearchPage = () => {
         isLoading,
         hasMore,
         loadMore,
-        totalCount,
         onSearchTextChange,
         onTagsChange,
         onSortChange,

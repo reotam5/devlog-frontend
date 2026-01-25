@@ -5,8 +5,10 @@ import { useStyles } from "./PostCard.style";
 import { usePostCard } from "./usePostCard";
 import PositionedAvatar from "../positioned-avatar/PositionedAvatar";
 
+type PostCardPost = Omit<Post, "viewCount">;
+
 interface PostCardProps {
-  post: Post;
+  post: PostCardPost;
   hideAuthor?: boolean;
 }
 
