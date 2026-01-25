@@ -24,6 +24,12 @@ export const useStyles = makeStyles({
       width: '72px',
       fontSize: '28px',
     },
+
+    "& img": {
+      maxWidth: "80%",
+      maxHeight: "80%",
+      objectFit: "contain",
+    }
   },
   content: {
     overflow: 'hidden',

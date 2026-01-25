@@ -17,10 +17,18 @@ const PostCard = ({ hideAuthor = false, post }: PostCardProps) => {
     post?.user?.id || ""
   );
 
+  const firstTagIcon = post?.tags?.[0]?.icon;
+  const displayIcon = firstTagIcon || post?.emoji;
+  const isImageUrl = displayIcon?.startsWith("http") || displayIcon?.startsWith("/");
+
   return (
     <div className={classes.postCard}>
       <div className={classes.emoji} onClick={() => onClickPostCard?.()}>
-        {post?.emoji}
+        {isImageUrl ? (
+          <img src={displayIcon} alt={post?.tags?.[0]?.name || "tag"} />
+        ) : (
+          displayIcon
+        )}
       </div>
 
       <div className={classes.content}>

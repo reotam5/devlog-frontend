@@ -18,6 +18,7 @@ const PostCategory = ({
   categoryName = "Category",
   posts = [],
   isLoading,
+  onClickSeeMore,
 }: PostCategoryProps) => {
   const classes = useStyles();
   const { t } = useTranslation();
@@ -28,11 +29,11 @@ const PostCategory = ({
       <div className={classes.postsList}>
         {isLoading
           ? Array.from({ length: 6 }).map((_, index) => (
-              <PostCardSkeleton key={index} />
-            ))
+            <PostCardSkeleton key={index} />
+          ))
           : posts.map((postProps, index) => (
-              <PostCard key={index} post={postProps} />
-            ))}
+            <PostCard key={index} post={postProps} />
+          ))}
       </div>
 
       <div className={classes.buttonContainer}>
@@ -40,7 +41,7 @@ const PostCategory = ({
           appearance="transparent"
           icon={<ArrowRight20Regular />}
           iconPosition="after"
-          onClick={() => {}}
+          onClick={onClickSeeMore}
         >
           {t("page.home.button.seeMore")}
         </Button>

@@ -18,6 +18,7 @@ const HomeSubHeader = ({
     <div className={classes.subHeader}>
       <TabList className={classes.tablist} selectedValue={selectedTab} onTabSelect={(_, data) => onSelectTab?.(data.value as string)}>
         <Tab value='/home/trending'>{t('page.home.tab.trending')}</Tab>
+        <Tab value='/home/search'>{t('page.home.tab.search')}</Tab>
       </TabList>
     </div>
   )

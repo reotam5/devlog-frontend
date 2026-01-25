@@ -157,6 +157,51 @@ export const tagsQuery = graphql(`
     tags {
       id
       name
+      icon
     }
   }
 `);
+
+export const popularTagsQuery = graphql(`
+  query PopularTags($limit: Int) {
+    popularTags(limit: $limit) {
+      id
+      name
+      icon
+    }
+  }
+`);
+
+export const searchPostsQuery = graphql(`
+  query SearchPosts($searchPostsInput: SearchPostsInput!) {
+    searchPosts(searchPostsInput: $searchPostsInput) {
+      posts {
+        createdAt
+        emoji
+        id
+        likeCount
+        logAndCommentCount
+        title
+        updatedAt
+        viewCount
+        tags {
+          id
+          name
+          icon
+        }
+        user {
+          id
+          name
+          picture
+          avatarPosition
+          avatarPositionX
+          avatarScale
+        }
+      }
+      totalCount
+    }
+  }
+`);
+
+
+

@@ -4,6 +4,7 @@ export const useStyles = makeStyles({
   container: {
     backgroundColor: tokens.colorBrandBackground2,
     minHeight: "100vh",
+    paddingBottom: "40px",
   },
   content: {
     maxWidth: "1200px",

@@ -26,7 +26,9 @@ type Documents = {
     "\n  query User($userId: String!) {\n    user(id: $userId) {\n      bio\n      id\n      name\n      picture\n      username\n      banner\n      bannerPosition\n      bannerPositionX\n      bannerScale\n      avatarPosition\n      avatarPositionX\n      avatarScale\n    }\n  }\n": typeof types.UserDocument,
     "\n  query PostByUser($userId: String!) {\n    postByUser(userId: $userId) {\n      createdAt\n      emoji\n      id\n      title\n      updatedAt\n      tags {\n        id\n        name\n      }\n      likeCount\n      logAndCommentCount\n    }\n  }\n": typeof types.PostByUserDocument,
     "\n  query Posts {\n    posts {\n      createdAt\n      emoji\n      id\n      likeCount\n      logAndCommentCount\n      title\n      updatedAt\n      tags {\n        id\n        name\n      }\n      user {\n        id\n        name\n        picture\n        avatarPosition\n        avatarPositionX\n        avatarScale\n      }\n    }\n  }\n": typeof types.PostsDocument,
-    "\n  query Tags {\n    tags {\n      id\n      name\n    }\n  }\n": typeof types.TagsDocument,
+    "\n  query Tags {\n    tags {\n      id\n      name\n      icon\n    }\n  }\n": typeof types.TagsDocument,
+    "\n  query PopularTags($limit: Int) {\n    popularTags(limit: $limit) {\n      id\n      name\n      icon\n    }\n  }\n": typeof types.PopularTagsDocument,
+    "\n  query SearchPosts($searchPostsInput: SearchPostsInput!) {\n    searchPosts(searchPostsInput: $searchPostsInput) {\n      posts {\n        createdAt\n        emoji\n        id\n        likeCount\n        logAndCommentCount\n        title\n        updatedAt\n        viewCount\n        tags {\n          id\n          name\n          icon\n        }\n        user {\n          id\n          name\n          picture\n          avatarPosition\n          avatarPositionX\n          avatarScale\n        }\n      }\n      totalCount\n    }\n  }\n": typeof types.SearchPostsDocument,
 };
 const documents: Documents = {
     "\n  mutation CreatePost($createPostInput: CreatePostInput!) {\n    createPost(createPostInput: $createPostInput) {\n      id\n    }\n  }\n": types.CreatePostDocument,
@@ -41,7 +43,9 @@ const documents: Documents = {
     "\n  query User($userId: String!) {\n    user(id: $userId) {\n      bio\n      id\n      name\n      picture\n      username\n      banner\n      bannerPosition\n      bannerPositionX\n      bannerScale\n      avatarPosition\n      avatarPositionX\n      avatarScale\n    }\n  }\n": types.UserDocument,
     "\n  query PostByUser($userId: String!) {\n    postByUser(userId: $userId) {\n      createdAt\n      emoji\n      id\n      title\n      updatedAt\n      tags {\n        id\n        name\n      }\n      likeCount\n      logAndCommentCount\n    }\n  }\n": types.PostByUserDocument,
     "\n  query Posts {\n    posts {\n      createdAt\n      emoji\n      id\n      likeCount\n      logAndCommentCount\n      title\n      updatedAt\n      tags {\n        id\n        name\n      }\n      user {\n        id\n        name\n        picture\n        avatarPosition\n        avatarPositionX\n        avatarScale\n      }\n    }\n  }\n": types.PostsDocument,
-    "\n  query Tags {\n    tags {\n      id\n      name\n    }\n  }\n": types.TagsDocument,
+    "\n  query Tags {\n    tags {\n      id\n      name\n      icon\n    }\n  }\n": types.TagsDocument,
+    "\n  query PopularTags($limit: Int) {\n    popularTags(limit: $limit) {\n      id\n      name\n      icon\n    }\n  }\n": types.PopularTagsDocument,
+    "\n  query SearchPosts($searchPostsInput: SearchPostsInput!) {\n    searchPosts(searchPostsInput: $searchPostsInput) {\n      posts {\n        createdAt\n        emoji\n        id\n        likeCount\n        logAndCommentCount\n        title\n        updatedAt\n        viewCount\n        tags {\n          id\n          name\n          icon\n        }\n        user {\n          id\n          name\n          picture\n          avatarPosition\n          avatarPositionX\n          avatarScale\n        }\n      }\n      totalCount\n    }\n  }\n": types.SearchPostsDocument,
 };
 
 /**
@@ -109,7 +113,15 @@ export function graphql(source: "\n  query Posts {\n    posts {\n      createdAt
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
-export function graphql(source: "\n  query Tags {\n    tags {\n      id\n      name\n    }\n  }\n"): (typeof documents)["\n  query Tags {\n    tags {\n      id\n      name\n    }\n  }\n"];
+export function graphql(source: "\n  query Tags {\n    tags {\n      id\n      name\n      icon\n    }\n  }\n"): (typeof documents)["\n  query Tags {\n    tags {\n      id\n      name\n      icon\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  query PopularTags($limit: Int) {\n    popularTags(limit: $limit) {\n      id\n      name\n      icon\n    }\n  }\n"): (typeof documents)["\n  query PopularTags($limit: Int) {\n    popularTags(limit: $limit) {\n      id\n      name\n      icon\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  query SearchPosts($searchPostsInput: SearchPostsInput!) {\n    searchPosts(searchPostsInput: $searchPostsInput) {\n      posts {\n        createdAt\n        emoji\n        id\n        likeCount\n        logAndCommentCount\n        title\n        updatedAt\n        viewCount\n        tags {\n          id\n          name\n          icon\n        }\n        user {\n          id\n          name\n          picture\n          avatarPosition\n          avatarPositionX\n          avatarScale\n        }\n      }\n      totalCount\n    }\n  }\n"): (typeof documents)["\n  query SearchPosts($searchPostsInput: SearchPostsInput!) {\n    searchPosts(searchPostsInput: $searchPostsInput) {\n      posts {\n        createdAt\n        emoji\n        id\n        likeCount\n        logAndCommentCount\n        title\n        updatedAt\n        viewCount\n        tags {\n          id\n          name\n          icon\n        }\n        user {\n          id\n          name\n          picture\n          avatarPosition\n          avatarPositionX\n          avatarScale\n        }\n      }\n      totalCount\n    }\n  }\n"];
 
 export function graphql(source: string) {
   return (documents as any)[source] ?? {};

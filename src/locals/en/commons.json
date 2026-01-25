@@ -8,6 +8,7 @@
   "auth.editProfile": "Edit Profile",
   "header.button.create.post": "Create Post",
   "page.home.tab.trending": "Trending",
+  "page.home.tab.search": "Search",
   "page.home.tab.explore": "Explore",
   "page.home.button.seeMore": "See More",
   "page.post.reply.toggle.on": "Show {{count}} replies",

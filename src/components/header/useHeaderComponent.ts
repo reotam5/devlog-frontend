@@ -17,8 +17,8 @@ export const useHeaderComponent = () => {
       if (!theme) return;
     }, []),
     onClickSearch: useCallback(() => {
-      // Implement search click behavior
-    }, []),
+      navigate({ to: "/home/search" });
+    }, [navigate]),
     onClickLogo: useCallback(() => {
       navigate({ to: "/" });
     }, [navigate]),

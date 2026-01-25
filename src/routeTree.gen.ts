@@ -11,12 +11,14 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as UserRouteImport } from './routes/user'
 import { Route as SigninRouteImport } from './routes/signin'
+import { Route as SearchRouteImport } from './routes/search'
 import { Route as LogRouteImport } from './routes/log'
 import { Route as HomeRouteImport } from './routes/home'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as UserUser_idRouteImport } from './routes/user.$user_id'
 import { Route as LogLog_idRouteImport } from './routes/log.$log_id'
 import { Route as HomeTrendingRouteImport } from './routes/home.trending'
+import { Route as HomeSearchRouteImport } from './routes/home.search'
 
 const UserRoute = UserRouteImport.update({
   id: '/user',
@@ -26,6 +28,11 @@ const UserRoute = UserRouteImport.update({
 const SigninRoute = SigninRouteImport.update({
   id: '/signin',
   path: '/signin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LogRoute = LogRouteImport.update({
@@ -58,13 +65,20 @@ const HomeTrendingRoute = HomeTrendingRouteImport.update({
   path: '/trending',
   getParentRoute: () => HomeRoute,
 } as any)
+const HomeSearchRoute = HomeSearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => HomeRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/home': typeof HomeRouteWithChildren
   '/log': typeof LogRouteWithChildren
+  '/search': typeof SearchRoute
   '/signin': typeof SigninRoute
   '/user': typeof UserRouteWithChildren
+  '/home/search': typeof HomeSearchRoute
   '/home/trending': typeof HomeTrendingRoute
   '/log/$log_id': typeof LogLog_idRoute
   '/user/$user_id': typeof UserUser_idRoute
@@ -73,8 +87,10 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/home': typeof HomeRouteWithChildren
   '/log': typeof LogRouteWithChildren
+  '/search': typeof SearchRoute
   '/signin': typeof SigninRoute
   '/user': typeof UserRouteWithChildren
+  '/home/search': typeof HomeSearchRoute
   '/home/trending': typeof HomeTrendingRoute
   '/log/$log_id': typeof LogLog_idRoute
   '/user/$user_id': typeof UserUser_idRoute
@@ -84,8 +100,10 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/home': typeof HomeRouteWithChildren
   '/log': typeof LogRouteWithChildren
+  '/search': typeof SearchRoute
   '/signin': typeof SigninRoute
   '/user': typeof UserRouteWithChildren
+  '/home/search': typeof HomeSearchRoute
   '/home/trending': typeof HomeTrendingRoute
   '/log/$log_id': typeof LogLog_idRoute
   '/user/$user_id': typeof UserUser_idRoute
@@ -96,8 +114,10 @@ export interface FileRouteTypes {
     | '/'
     | '/home'
     | '/log'
+    | '/search'
     | '/signin'
     | '/user'
+    | '/home/search'
     | '/home/trending'
     | '/log/$log_id'
     | '/user/$user_id'
@@ -106,8 +126,10 @@ export interface FileRouteTypes {
     | '/'
     | '/home'
     | '/log'
+    | '/search'
     | '/signin'
     | '/user'
+    | '/home/search'
     | '/home/trending'
     | '/log/$log_id'
     | '/user/$user_id'
@@ -116,8 +138,10 @@ export interface FileRouteTypes {
     | '/'
     | '/home'
     | '/log'
+    | '/search'
     | '/signin'
     | '/user'
+    | '/home/search'
     | '/home/trending'
     | '/log/$log_id'
     | '/user/$user_id'
@@ -127,6 +151,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   HomeRoute: typeof HomeRouteWithChildren
   LogRoute: typeof LogRouteWithChildren
+  SearchRoute: typeof SearchRoute
   SigninRoute: typeof SigninRoute
   UserRoute: typeof UserRouteWithChildren
 }
@@ -145,6 +170,13 @@ declare module '@tanstack/react-router' {
       path: '/signin'
       fullPath: '/signin'
       preLoaderRoute: typeof SigninRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/log': {
@@ -189,14 +221,23 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HomeTrendingRouteImport
       parentRoute: typeof HomeRoute
     }
+    '/home/search': {
+      id: '/home/search'
+      path: '/search'
+      fullPath: '/home/search'
+      preLoaderRoute: typeof HomeSearchRouteImport
+      parentRoute: typeof HomeRoute
+    }
   }
 }
 
 interface HomeRouteChildren {
+  HomeSearchRoute: typeof HomeSearchRoute
   HomeTrendingRoute: typeof HomeTrendingRoute
 }
 
 const HomeRouteChildren: HomeRouteChildren = {
+  HomeSearchRoute: HomeSearchRoute,
   HomeTrendingRoute: HomeTrendingRoute,
 }
 
@@ -226,6 +267,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   HomeRoute: HomeRouteWithChildren,
   LogRoute: LogRouteWithChildren,
+  SearchRoute: SearchRoute,
   SigninRoute: SigninRoute,
   UserRoute: UserRouteWithChildren,
 }
