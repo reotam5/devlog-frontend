@@ -6,6 +6,8 @@ import {
   Heart20Color,
   Heart20Regular,
 } from "@fluentui/react-icons";
+import { useNavigate } from "@tanstack/react-router";
+import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import type { Log } from "../../helpers/graphql/generated/graphql";
 import MarkdownEditor from "../markdown-editor/MarkdownEditor";
@@ -26,6 +28,7 @@ const PostSection = ({ log }: PostSectionProps) => {
 
   const classes = useStyles();
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const {
     setShowReplies,
     setShowReplyInput,
@@ -38,6 +41,12 @@ const PostSection = ({ log }: PostSectionProps) => {
     liked,
   } = usePostSection(log.id.toString(), log.isLikedByCurrentUser);
 
+  const onClickUser = useCallback(() => {
+    if (user?.username) {
+      navigate({ to: `/users/${user.username}/posts` });
+    }
+  }, [navigate, user?.username]);
+
   return (
     <div className={classes.container}>
       <div className={classes.authorInfo}>
@@ -49,8 +58,9 @@ const PostSection = ({ log }: PostSectionProps) => {
           positionY={user?.avatarPosition}
           scale={user?.avatarScale}
           size={36}
+          onClick={onClickUser}
         />
-        <span className={classes.username}>{username}</span>
+        <span className={classes.username} onClick={onClickUser} style={{ cursor: 'pointer' }}>{username}</span>
         <span className={classes.date}>
           {updatedAt && new Date(updatedAt)?.toLocaleDateString()}
         </span>

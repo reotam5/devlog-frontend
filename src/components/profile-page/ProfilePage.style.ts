@@ -97,5 +97,15 @@ export const useStyles = makeStyles({
     '@media (max-width: 768px)': {
       gridTemplateColumns: '1fr',
     },
+  },
+  settingsContainer: {
+    paddingTop: '32px',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '24px',
+    backgroundColor: tokens.colorBrandBackground2,
+    boxShadow: `0 0 0 100vmax ${tokens.colorBrandBackground2}`,
+    clipPath: 'inset(0 -100vmax -100vmax -100vmax)',
+    minHeight: '400px',
   }
 });

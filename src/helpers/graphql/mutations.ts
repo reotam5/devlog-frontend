@@ -75,6 +75,18 @@ export const updateUserMutation = graphql(`
       avatarScale
       createdAt
       updatedAt
+      settings {
+        theme
+        language
+      }
+    }
+  }
+`);
+
+export const deleteUserMutation = graphql(`
+  mutation DeleteUser {
+    deleteUser {
+      id
     }
   }
 `);
@@ -90,5 +102,17 @@ export const updatePostMutation = graphql(`
         name
       }
     }
+  }
+`);
+
+export const followUserMutation = graphql(`
+  mutation FollowUser($userId: String!) {
+    followUser(userId: $userId)
+  }
+`);
+
+export const unfollowUserMutation = graphql(`
+  mutation UnfollowUser($userId: String!) {
+    unfollowUser(userId: $userId)
   }
 `);

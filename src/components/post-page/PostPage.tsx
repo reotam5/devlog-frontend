@@ -19,6 +19,7 @@ const PostPage = () => {
     logs,
     username,
     userImage,
+    authorId,
     avatarPosition,
     avatarPositionX,
     avatarScale,
@@ -41,6 +42,8 @@ const PostPage = () => {
     onClickCreateLog,
     onClickUser,
     isSaving,
+    isFollowing,
+    onClickFollow,
   } = usePostPage();
 
   const onOptionSelect: TagPickerProps["onOptionSelect"] = (_, data) => {
@@ -60,7 +63,16 @@ const PostPage = () => {
               <SkeletonItem size={72} shape="square" />
             </Skeleton>
           ) : (
-            emoji
+            (() => {
+              const firstTagIcon = postTags?.[0]?.icon;
+              const displayIcon = firstTagIcon || emoji;
+              const isImageUrl = displayIcon?.startsWith("http") || displayIcon?.startsWith("/");
+              return isImageUrl ? (
+                <img src={displayIcon} alt={postTags?.[0]?.name || "tag"} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+              ) : (
+                displayIcon
+              );
+            })()
           )}
         </div>
         <div className={classes.info}>
@@ -81,6 +93,7 @@ const PostPage = () => {
                           value={editTitle}
                           onChange={(e) => setEditTitle(e.target.value)}
                           placeholder="Title"
+                          maxLength={100}
                         />
                         <TagPicker
                           onOptionSelect={onOptionSelect}
@@ -131,24 +144,38 @@ const PostPage = () => {
               </>
             )}
           </div>
-          {postTags.length > 0 && (
-            <div style={{ marginBottom: 8, display: "flex", gap: 4 }}>
-              {postTags.map((tag) => (
-                <span
-                  key={tag.id}
-                  style={{
-                    background: "#f3f2f1",
-                    padding: "4px 8px",
-                    borderRadius: 4,
-                    fontSize: 12,
-                  }}
-                >
-                  {tag.name}
-                </span>
-              ))}
-            </div>
-          )}
           <div className={classes.userInfo}>
+            {postTags.length > 0 && (
+              <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
+                {postTags.map((tag: any) => {
+                  const isImageUrl = tag.icon?.startsWith("http") || tag.icon?.startsWith("/");
+                  return (
+                    <span
+                      key={tag.id}
+                      style={{
+                        background: "#ffffff",
+                        border: "1px solid #e1dfdd",
+                        padding: "1px 8px",
+                        borderRadius: 4,
+                        fontSize: 12,
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 4,
+                      }}
+                    >
+                      {tag.icon && (
+                        isImageUrl ? (
+                          <img src={tag.icon} alt={tag.name} style={{ width: 14, height: 14, objectFit: "contain" }} />
+                        ) : (
+                          <span>{tag.icon}</span>
+                        )
+                      )}
+                      {tag.name}
+                    </span>
+                  );
+                })}
+              </div>
+            )}
             <div className={classes.date}>
               {isLoadingPage ? (
                 <Skeleton>
@@ -214,7 +241,7 @@ const PostPage = () => {
             </>
           ) : (
             <>
-              {logs?.map((log, index) => (
+              {logs?.map((log: any, index: number) => (
                 <div className={classes.postSection} key={index}>
                   <PostSection log={log} />
                 </div>
@@ -251,12 +278,14 @@ const PostPage = () => {
           ) : (
             <PostAuthorCard
               username={username}
+              userId={authorId}
               bio={bio || ""}
               userImage={userImage}
               avatarPosition={avatarPosition}
               avatarPositionX={avatarPositionX}
               avatarScale={avatarScale}
-              onClickFollow={() => { }}
+              isFollowing={isFollowing}
+              onClickFollow={onClickFollow}
               onClickAuthor={onClickUser}
             />
           )}

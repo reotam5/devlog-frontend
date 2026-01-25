@@ -87,7 +87,6 @@ const EditProfileDialog: React.FC<EditProfileDialogProps> = ({
   const classes = useStyles();
   const [open, setOpen] = useState(false);
   const [name, setName] = useState(currentUser.name);
-  const [username, setUsername] = useState(currentUser.username || "");
   const [bio, setBio] = useState(currentUser.bio || "");
   const [picture, setPicture] = useState<string | null>(currentUser.picture || null);
   const [avatarPosition, setAvatarPosition] = useState(currentUser.avatarPosition ?? 50);
@@ -102,7 +101,6 @@ const EditProfileDialog: React.FC<EditProfileDialogProps> = ({
   useEffect(() => {
     if (open) {
       setName(currentUser.name);
-      setUsername(currentUser.username || "");
       setBio(currentUser.bio || "");
       setPicture(currentUser.picture || null);
       setAvatarPosition(currentUser.avatarPosition ?? 50);
@@ -148,7 +146,6 @@ const EditProfileDialog: React.FC<EditProfileDialogProps> = ({
           request: {
             id: currentUser.id,
             name: name.trim(),
-            username: username.trim() || null,
             bio: bio.trim() === '' ? null : bio.trim(),
             picture: picture,
             avatarPosition: avatarPosition,
@@ -408,14 +405,7 @@ const EditProfileDialog: React.FC<EditProfileDialogProps> = ({
                   />
                 </Field>
 
-                <Field label="Username">
-                  <Input
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
-                    placeholder="Enter your username"
-                    disabled={loading}
-                  />
-                </Field>
+
 
                 <Field label="Bio">
                   <Textarea

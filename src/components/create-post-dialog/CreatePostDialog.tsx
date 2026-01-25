@@ -57,6 +57,7 @@ const CreatePostDialog = ({ open, onOpenChange }: CreatePostDialogProps) => {
                                 value={title}
                                 onChange={(e) => setTitle(e.target.value)}
                                 autoFocus
+                                maxLength={100}
                             />
 
                             <TagPicker

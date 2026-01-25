@@ -45,6 +45,7 @@ export const useStyles = makeStyles({
     WebkitBoxOrient: 'vertical',
     marginBottom: '8px',
     wordBreak: 'break-word',
+    overflowWrap: 'anywhere',
     cursor: 'pointer',
   },
   meta: {

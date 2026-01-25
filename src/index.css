@@ -1,1 +1,54 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@layer components {
+
+
+    /* Viewer Checkboxes */
+    .prose li:has(input[type="checkbox"]) {
+        position: relative;
+        list-style: none !important;
+    }
+
+    .prose li:has(input[type="checkbox"])>p {
+        display: inline;
+        margin: 0 !important;
+    }
+
+    .prose li:has(input[type="checkbox"])::before {
+        display: none !important;
+        content: none !important;
+    }
+
+    .prose li:has(input[type="checkbox"]) input[type="checkbox"] {
+        position: absolute;
+        top: 0.35em;
+        /* Vertical alignment centered */
+        left: -1.5em;
+        /* Position in gutter */
+        margin: 0 !important;
+    }
+
+    /* Editor Checkboxes (Lexical/MDXEditor) */
+    .prose li[role="checkbox"] {
+        position: relative;
+        list-style: none !important;
+    }
+
+    .prose li[role="checkbox"]>span {
+        display: inline;
+        margin: 0 !important;
+    }
+
+    /* In Editor, ::before IS the checkbox, so we style it to match viewer input position */
+    .prose li[role="checkbox"]::before {
+        position: absolute !important;
+        top: 0.35em !important;
+        left: -0.5em !important;
+        margin: 0 !important;
+        /* Ensure it's visible but correctly positioned */
+        content: "" !important;
+        display: block !important;
+        /* We rely on editor's default width/height/border for appearance, just positioning here */
+    }
+}

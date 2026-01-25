@@ -1,6 +1,11 @@
 import { makeStyles, tokens } from "@fluentui/react-components";
 
 export const useStyles = makeStyles({
+  outerContainer: {
+    width: '100%',
+    backgroundColor: tokens.colorNeutralBackground1,
+    borderBottom: `1px solid ${tokens.colorNeutralStroke2}`,
+  },
   header: {
     maxWidth: '1200px',
     margin: '0px auto',
@@ -9,7 +14,6 @@ export const useStyles = makeStyles({
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: tokens.colorNeutralBackground1,
 
     '@media (min-width: 769px)': {
       padding: '0px 40px',

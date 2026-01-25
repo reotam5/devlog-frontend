@@ -16,7 +16,7 @@ const PostCard = ({ hideAuthor = false, post }: PostCardProps) => {
   const classes = useStyles();
   const { onClickPostCard, onClickUser } = usePostCard(
     post?.id.toString(),
-    post?.user?.id || ""
+    post?.user?.username || ""
   );
 
   const firstTagIcon = post?.tags?.[0]?.icon;

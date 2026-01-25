@@ -14,11 +14,16 @@ export const meQuery = graphql(`
       banner
       bannerPosition
       bannerPositionX
-      bannerPositionX
       bannerScale
       avatarPosition
       avatarPositionX
       avatarScale
+      followerCount
+      followingCount
+      settings {
+        theme
+        language
+      }
     }
   }
 `);
@@ -33,15 +38,20 @@ export const postQuery = graphql(`
       tags {
         id
         name
+        icon
       }
       user {
         id
         name
+        username
         picture
         bio
         avatarPosition
         avatarPositionX
         avatarScale
+        isFollowing
+        followerCount
+        followingCount
       }
     }
     logByPost(findLogByPostInput: $findLogByPostInput) {
@@ -57,10 +67,14 @@ export const postQuery = graphql(`
         user {
           id
           name
+          username
           picture
           avatarPosition
           avatarPositionX
           avatarScale
+          isFollowing
+          followerCount
+          followingCount
         }
       }
     }
@@ -78,10 +92,14 @@ export const commentsQuery = graphql(`
         user {
           id
           name
+          username
           picture
           avatarPosition
           avatarPositionX
           avatarScale
+          isFollowing
+          followerCount
+          followingCount
         }
       }
       totalCount
@@ -104,24 +122,31 @@ export const userQuery = graphql(`
       avatarPosition
       avatarPositionX
       avatarScale
+      isFollowing
+      followerCount
+      followingCount
     }
   }
 `);
 
 export const postsByUserQuery = graphql(`
-  query PostByUser($userId: String!) {
-    postByUser(userId: $userId) {
-      createdAt
-      emoji
-      id
-      title
-      updatedAt
-      tags {
+  query PostByUser($userId: String!, $limit: Int, $offset: Int) {
+    postByUser(userId: $userId, limit: $limit, offset: $offset) {
+      posts {
+        createdAt
+        emoji
         id
-        name
+        title
+        updatedAt
+        tags {
+          id
+          name
+          icon
+        }
+        likeCount
+        logAndCommentCount
       }
-      likeCount
-      logAndCommentCount
+      totalCount
     }
   }
 `);
@@ -139,10 +164,12 @@ export const allPostsQuery = graphql(`
       tags {
         id
         name
+        icon
       }
       user {
         id
         name
+        username
         picture
         avatarPosition
         avatarPositionX
@@ -192,10 +219,49 @@ export const searchPostsQuery = graphql(`
         user {
           id
           name
+          username
           picture
           avatarPosition
           avatarPositionX
           avatarScale
+          isFollowing
+          followerCount
+          followingCount
+        }
+      }
+      totalCount
+    }
+  }
+`);
+
+export const followingPostsQuery = graphql(`
+  query FollowingPosts($limit: Int, $offset: Int) {
+    followingPosts(limit: $limit, offset: $offset) {
+      posts {
+        createdAt
+        emoji
+        id
+        likeCount
+        logAndCommentCount
+        title
+        updatedAt
+        viewCount
+        tags {
+          id
+          name
+          icon
+        }
+        user {
+          id
+          name
+          username
+          picture
+          avatarPosition
+          avatarPositionX
+          avatarScale
+          isFollowing
+          followerCount
+          followingCount
         }
       }
       totalCount
@@ -205,3 +271,37 @@ export const searchPostsQuery = graphql(`
 
 
 
+
+export const userByUsernameQuery = graphql(`
+  query UserByUsername($username: String!) {
+    userByUsername(username: $username) {
+      bio
+      id
+      name
+      picture
+      username
+      banner
+      bannerPosition
+      bannerPositionX
+      bannerScale
+      avatarPosition
+      avatarPositionX
+      avatarScale
+      isFollowing
+      followerCount
+      followingCount
+    }
+  }
+`);
+
+export const linkPreviewQuery = graphql(`
+  query LinkPreview($url: String!) {
+    linkPreview(url: $url) {
+      url
+      title
+      description
+      image
+      siteName
+    }
+  }
+`);

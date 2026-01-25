@@ -1,7 +1,7 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useCallback } from "react";
 
-export const usePostCard = (postId: string, userId: string) => {
+export const usePostCard = (postId: string, username: string) => {
   const navigate = useNavigate();
 
   return {
@@ -9,7 +9,9 @@ export const usePostCard = (postId: string, userId: string) => {
       navigate({ to: `/log/${postId}` });
     }, [navigate, postId]),
     onClickUser: useCallback(() => {
-      navigate({ to: `/user/${userId}` });
-    }, [navigate, userId]),
+      if (username) {
+        navigate({ to: `/users/${username}/posts` });
+      }
+    }, [navigate, username]),
   };
 };

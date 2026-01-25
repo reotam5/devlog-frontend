@@ -16,7 +16,7 @@ const useStyles = makeStyles({
     },
 });
 
-interface PositionedAvatarProps {
+interface PositionedAvatarProps extends React.HTMLAttributes<HTMLDivElement> {
     src?: string | null;
     name?: string;
     positionX?: number | null;
@@ -24,10 +24,9 @@ interface PositionedAvatarProps {
     scale?: number | null;
     size?: number;
     className?: string;
-    onClick?: () => void;
 }
 
-const PositionedAvatar: React.FC<PositionedAvatarProps> = ({
+const PositionedAvatar = React.forwardRef<HTMLDivElement, PositionedAvatarProps>(({
     src,
     name,
     positionX = 50,
@@ -35,8 +34,9 @@ const PositionedAvatar: React.FC<PositionedAvatarProps> = ({
     scale = 1,
     size = 120,
     className,
-    onClick,
-}) => {
+    style,
+    ...rest
+}, ref) => {
     const classes = useStyles();
     const [isLandscape, setIsLandscape] = useState(true);
     const [isLoaded, setIsLoaded] = useState(false);
@@ -57,11 +57,12 @@ const PositionedAvatar: React.FC<PositionedAvatarProps> = ({
     if (!src) {
         return (
             <Avatar
+                ref={ref as any}
                 className={className}
                 name={name}
                 size={size as any} // Cast to any because FluentUI size types are specific numbers
-                onClick={onClick}
-                style={{ cursor: onClick ? 'pointer' : 'default' }}
+                style={{ cursor: rest.onClick ? 'pointer' : 'default', ...style }}
+                {...(rest as any)}
             />
         );
     }
@@ -79,15 +80,17 @@ const PositionedAvatar: React.FC<PositionedAvatarProps> = ({
 
     return (
         <div
+            ref={ref}
             className={`${classes.container} ${className || ''}`}
             style={{
                 width: `${size}px`,
                 height: `${size}px`,
-                cursor: onClick ? 'pointer' : 'default',
+                cursor: rest.onClick ? 'pointer' : 'default',
+                ...style
             }}
-            onClick={onClick}
-            role={onClick ? 'button' : undefined}
-            tabIndex={onClick ? 0 : undefined}
+            {...rest}
+            role={rest.onClick ? 'button' : undefined}
+            tabIndex={rest.onClick ? 0 : undefined}
         >
             {isLoaded && (
                 <div
@@ -108,6 +111,6 @@ const PositionedAvatar: React.FC<PositionedAvatarProps> = ({
             )}
         </div>
     );
-};
+});
 
 export default PositionedAvatar;

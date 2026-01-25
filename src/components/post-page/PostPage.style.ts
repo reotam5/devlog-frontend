@@ -30,6 +30,12 @@ export const useStyles = makeStyles({
     fontSize: "42px",
     fontWeight: "700",
     lineHeight: "42px",
+    overflow: "hidden",
+    display: "-webkit-box",
+    WebkitLineClamp: 2,
+    WebkitBoxOrient: "vertical",
+    wordBreak: "break-word",
+    overflowWrap: "anywhere",
   },
   date: {
     color: tokens.colorNeutralForeground3,

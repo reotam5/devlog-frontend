@@ -9,17 +9,28 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as UsersRouteImport } from './routes/users'
 import { Route as UserRouteImport } from './routes/user'
 import { Route as SigninRouteImport } from './routes/signin'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as LogRouteImport } from './routes/log'
 import { Route as HomeRouteImport } from './routes/home'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as UsersUsernameRouteImport } from './routes/users.$username'
 import { Route as UserUser_idRouteImport } from './routes/user.$user_id'
 import { Route as LogLog_idRouteImport } from './routes/log.$log_id'
 import { Route as HomeTrendingRouteImport } from './routes/home.trending'
 import { Route as HomeSearchRouteImport } from './routes/home.search'
+import { Route as HomeFollowingRouteImport } from './routes/home.following'
+import { Route as UsersUsernameIndexRouteImport } from './routes/users.$username.index'
+import { Route as UsersUsernameSettingsRouteImport } from './routes/users.$username.settings'
+import { Route as UsersUsernamePostsRouteImport } from './routes/users.$username.posts'
 
+const UsersRoute = UsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UserRoute = UserRouteImport.update({
   id: '/user',
   path: '/user',
@@ -50,6 +61,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UsersUsernameRoute = UsersUsernameRouteImport.update({
+  id: '/$username',
+  path: '/$username',
+  getParentRoute: () => UsersRoute,
+} as any)
 const UserUser_idRoute = UserUser_idRouteImport.update({
   id: '/$user_id',
   path: '/$user_id',
@@ -70,6 +86,26 @@ const HomeSearchRoute = HomeSearchRouteImport.update({
   path: '/search',
   getParentRoute: () => HomeRoute,
 } as any)
+const HomeFollowingRoute = HomeFollowingRouteImport.update({
+  id: '/following',
+  path: '/following',
+  getParentRoute: () => HomeRoute,
+} as any)
+const UsersUsernameIndexRoute = UsersUsernameIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => UsersUsernameRoute,
+} as any)
+const UsersUsernameSettingsRoute = UsersUsernameSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => UsersUsernameRoute,
+} as any)
+const UsersUsernamePostsRoute = UsersUsernamePostsRouteImport.update({
+  id: '/posts',
+  path: '/posts',
+  getParentRoute: () => UsersUsernameRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -78,10 +114,16 @@ export interface FileRoutesByFullPath {
   '/search': typeof SearchRoute
   '/signin': typeof SigninRoute
   '/user': typeof UserRouteWithChildren
+  '/users': typeof UsersRouteWithChildren
+  '/home/following': typeof HomeFollowingRoute
   '/home/search': typeof HomeSearchRoute
   '/home/trending': typeof HomeTrendingRoute
   '/log/$log_id': typeof LogLog_idRoute
   '/user/$user_id': typeof UserUser_idRoute
+  '/users/$username': typeof UsersUsernameRouteWithChildren
+  '/users/$username/posts': typeof UsersUsernamePostsRoute
+  '/users/$username/settings': typeof UsersUsernameSettingsRoute
+  '/users/$username/': typeof UsersUsernameIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -90,10 +132,15 @@ export interface FileRoutesByTo {
   '/search': typeof SearchRoute
   '/signin': typeof SigninRoute
   '/user': typeof UserRouteWithChildren
+  '/users': typeof UsersRouteWithChildren
+  '/home/following': typeof HomeFollowingRoute
   '/home/search': typeof HomeSearchRoute
   '/home/trending': typeof HomeTrendingRoute
   '/log/$log_id': typeof LogLog_idRoute
   '/user/$user_id': typeof UserUser_idRoute
+  '/users/$username/posts': typeof UsersUsernamePostsRoute
+  '/users/$username/settings': typeof UsersUsernameSettingsRoute
+  '/users/$username': typeof UsersUsernameIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -103,10 +150,16 @@ export interface FileRoutesById {
   '/search': typeof SearchRoute
   '/signin': typeof SigninRoute
   '/user': typeof UserRouteWithChildren
+  '/users': typeof UsersRouteWithChildren
+  '/home/following': typeof HomeFollowingRoute
   '/home/search': typeof HomeSearchRoute
   '/home/trending': typeof HomeTrendingRoute
   '/log/$log_id': typeof LogLog_idRoute
   '/user/$user_id': typeof UserUser_idRoute
+  '/users/$username': typeof UsersUsernameRouteWithChildren
+  '/users/$username/posts': typeof UsersUsernamePostsRoute
+  '/users/$username/settings': typeof UsersUsernameSettingsRoute
+  '/users/$username/': typeof UsersUsernameIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -117,10 +170,16 @@ export interface FileRouteTypes {
     | '/search'
     | '/signin'
     | '/user'
+    | '/users'
+    | '/home/following'
     | '/home/search'
     | '/home/trending'
     | '/log/$log_id'
     | '/user/$user_id'
+    | '/users/$username'
+    | '/users/$username/posts'
+    | '/users/$username/settings'
+    | '/users/$username/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -129,10 +188,15 @@ export interface FileRouteTypes {
     | '/search'
     | '/signin'
     | '/user'
+    | '/users'
+    | '/home/following'
     | '/home/search'
     | '/home/trending'
     | '/log/$log_id'
     | '/user/$user_id'
+    | '/users/$username/posts'
+    | '/users/$username/settings'
+    | '/users/$username'
   id:
     | '__root__'
     | '/'
@@ -141,10 +205,16 @@ export interface FileRouteTypes {
     | '/search'
     | '/signin'
     | '/user'
+    | '/users'
+    | '/home/following'
     | '/home/search'
     | '/home/trending'
     | '/log/$log_id'
     | '/user/$user_id'
+    | '/users/$username'
+    | '/users/$username/posts'
+    | '/users/$username/settings'
+    | '/users/$username/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -154,10 +224,18 @@ export interface RootRouteChildren {
   SearchRoute: typeof SearchRoute
   SigninRoute: typeof SigninRoute
   UserRoute: typeof UserRouteWithChildren
+  UsersRoute: typeof UsersRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/users': {
+      id: '/users'
+      path: '/users'
+      fullPath: '/users'
+      preLoaderRoute: typeof UsersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/user': {
       id: '/user'
       path: '/user'
@@ -200,6 +278,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/users/$username': {
+      id: '/users/$username'
+      path: '/$username'
+      fullPath: '/users/$username'
+      preLoaderRoute: typeof UsersUsernameRouteImport
+      parentRoute: typeof UsersRoute
+    }
     '/user/$user_id': {
       id: '/user/$user_id'
       path: '/$user_id'
@@ -228,15 +313,45 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HomeSearchRouteImport
       parentRoute: typeof HomeRoute
     }
+    '/home/following': {
+      id: '/home/following'
+      path: '/following'
+      fullPath: '/home/following'
+      preLoaderRoute: typeof HomeFollowingRouteImport
+      parentRoute: typeof HomeRoute
+    }
+    '/users/$username/': {
+      id: '/users/$username/'
+      path: '/'
+      fullPath: '/users/$username/'
+      preLoaderRoute: typeof UsersUsernameIndexRouteImport
+      parentRoute: typeof UsersUsernameRoute
+    }
+    '/users/$username/settings': {
+      id: '/users/$username/settings'
+      path: '/settings'
+      fullPath: '/users/$username/settings'
+      preLoaderRoute: typeof UsersUsernameSettingsRouteImport
+      parentRoute: typeof UsersUsernameRoute
+    }
+    '/users/$username/posts': {
+      id: '/users/$username/posts'
+      path: '/posts'
+      fullPath: '/users/$username/posts'
+      preLoaderRoute: typeof UsersUsernamePostsRouteImport
+      parentRoute: typeof UsersUsernameRoute
+    }
   }
 }
 
 interface HomeRouteChildren {
+  HomeFollowingRoute: typeof HomeFollowingRoute
   HomeSearchRoute: typeof HomeSearchRoute
   HomeTrendingRoute: typeof HomeTrendingRoute
 }
 
 const HomeRouteChildren: HomeRouteChildren = {
+  HomeFollowingRoute: HomeFollowingRoute,
   HomeSearchRoute: HomeSearchRoute,
   HomeTrendingRoute: HomeTrendingRoute,
 }
@@ -263,6 +378,32 @@ const UserRouteChildren: UserRouteChildren = {
 
 const UserRouteWithChildren = UserRoute._addFileChildren(UserRouteChildren)
 
+interface UsersUsernameRouteChildren {
+  UsersUsernamePostsRoute: typeof UsersUsernamePostsRoute
+  UsersUsernameSettingsRoute: typeof UsersUsernameSettingsRoute
+  UsersUsernameIndexRoute: typeof UsersUsernameIndexRoute
+}
+
+const UsersUsernameRouteChildren: UsersUsernameRouteChildren = {
+  UsersUsernamePostsRoute: UsersUsernamePostsRoute,
+  UsersUsernameSettingsRoute: UsersUsernameSettingsRoute,
+  UsersUsernameIndexRoute: UsersUsernameIndexRoute,
+}
+
+const UsersUsernameRouteWithChildren = UsersUsernameRoute._addFileChildren(
+  UsersUsernameRouteChildren,
+)
+
+interface UsersRouteChildren {
+  UsersUsernameRoute: typeof UsersUsernameRouteWithChildren
+}
+
+const UsersRouteChildren: UsersRouteChildren = {
+  UsersUsernameRoute: UsersUsernameRouteWithChildren,
+}
+
+const UsersRouteWithChildren = UsersRoute._addFileChildren(UsersRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   HomeRoute: HomeRouteWithChildren,
@@ -270,6 +411,7 @@ const rootRouteChildren: RootRouteChildren = {
   SearchRoute: SearchRoute,
   SigninRoute: SigninRoute,
   UserRoute: UserRouteWithChildren,
+  UsersRoute: UsersRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

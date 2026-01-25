@@ -38,7 +38,7 @@ const MarkdownEditor = ({
         <MDXEditor
           markdown=""
           ref={markdownRef}
-          contentEditableClassName={classes.contentEditable}
+          contentEditableClassName={`${classes.contentEditable} prose prose-sm dark:prose-invert max-w-none`}
           placeholder={placeholder}
           plugins={[
             headingsPlugin(),
