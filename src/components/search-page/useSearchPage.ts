@@ -1,6 +1,6 @@
 import { useQuery } from "@apollo/client/react";
 import { useState, useEffect, useCallback } from "react";
-import { SortBy } from "../../helpers/graphql/generated/graphql";
+import type { SortBy } from "../../helpers/graphql/generated/graphql";
 import { searchPostsQuery, tagsQuery } from "../../helpers/graphql/queries";
 
 const INITIAL_LIMIT = 8;
@@ -9,7 +9,7 @@ export const useSearchPage = (initialSort?: SortBy, initialTagIds?: number[]) =>
     const [searchText, setSearchText] = useState("");
     const [selectedTagIds, setSelectedTagIds] = useState<number[]>(initialTagIds || []);
     const [debouncedSearchText, setDebouncedSearchText] = useState("");
-    const [sortBy, setSortBy] = useState<SortBy>(initialSort || SortBy.Newest);
+    const [sortBy, setSortBy] = useState<SortBy>(initialSort || 'NEWEST');
 
     // Debounce search text to avoid excessive API calls
     useEffect(() => {
@@ -22,8 +22,8 @@ export const useSearchPage = (initialSort?: SortBy, initialTagIds?: number[]) =>
 
     // Auto-switch to RELEVANCE when user types search text
     useEffect(() => {
-        if (debouncedSearchText && sortBy === SortBy.Newest) {
-            setSortBy(SortBy.Relevance);
+        if (debouncedSearchText && sortBy === 'NEWEST') {
+            setSortBy('RELEVANCE');
         }
     }, [debouncedSearchText, sortBy]);
 

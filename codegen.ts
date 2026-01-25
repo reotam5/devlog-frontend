@@ -9,6 +9,7 @@ const config: CodegenConfig = {
       preset: "client",
       config: {
         useTypeImports: true,
+        enumsAsTypes: true,
       },
       plugins: [],
     },

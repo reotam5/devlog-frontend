@@ -249,11 +249,10 @@ export type SearchPostsInput = {
   tagIds?: InputMaybe<Array<Scalars['Int']['input']>>;
 };
 
-export enum SortBy {
-  Newest = 'NEWEST',
-  Relevance = 'RELEVANCE',
-  Trending = 'TRENDING'
-}
+export type SortBy =
+  | 'NEWEST'
+  | 'RELEVANCE'
+  | 'TRENDING';
 
 export type Tag = {
   __typename?: 'Tag';

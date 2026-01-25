@@ -1,5 +1,4 @@
 import { useQuery } from "@apollo/client/react";
-import { SortBy } from "../../helpers/graphql/generated/graphql";
 import { popularTagsQuery, searchPostsQuery } from "../../helpers/graphql/queries";
 
 export const useHomeTrendingPage = () => {
@@ -7,7 +6,7 @@ export const useHomeTrendingPage = () => {
   const { data, loading } = useQuery(searchPostsQuery, {
     variables: {
       searchPostsInput: {
-        sortBy: SortBy.Trending,
+        sortBy: 'TRENDING',
         limit: 6,
         offset: 0,
       },
@@ -27,7 +26,7 @@ export const useHomeTrendingPage = () => {
   const category1Query = useQuery(searchPostsQuery, {
     variables: {
       searchPostsInput: {
-        sortBy: SortBy.Trending,
+        sortBy: 'TRENDING',
         tagIds: popularTags[0] ? [popularTags[0].id] : [],
         limit: 6,
         offset: 0,
@@ -39,7 +38,7 @@ export const useHomeTrendingPage = () => {
   const category2Query = useQuery(searchPostsQuery, {
     variables: {
       searchPostsInput: {
-        sortBy: SortBy.Trending,
+        sortBy: 'TRENDING',
         tagIds: popularTags[1] ? [popularTags[1].id] : [],
         limit: 6,
         offset: 0,
@@ -51,7 +50,7 @@ export const useHomeTrendingPage = () => {
   const category3Query = useQuery(searchPostsQuery, {
     variables: {
       searchPostsInput: {
-        sortBy: SortBy.Trending,
+        sortBy: 'TRENDING',
         tagIds: popularTags[2] ? [popularTags[2].id] : [],
         limit: 6,
         offset: 0,
