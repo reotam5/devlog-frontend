@@ -4,7 +4,10 @@ import { SendRegular } from "@fluentui/react-icons";
 import {
   BlockTypeSelect,
   BoldItalicUnderlineToggles,
+  codeBlockPlugin,
+  codeMirrorPlugin,
   headingsPlugin,
+  InsertCodeBlock,
   listsPlugin,
   ListsToggle,
   MDXEditor,
@@ -45,6 +48,8 @@ const MarkdownEditor = ({
             quotePlugin(),
             listsPlugin(),
 
+            codeBlockPlugin({ defaultCodeBlockLanguage: 'js' }),
+            codeMirrorPlugin({ codeBlockLanguages: { js: 'JavaScript', css: 'CSS', html: 'HTML', ts: 'TypeScript', tsx: 'TSX', jsx: 'JSX', json: 'JSON', python: 'Python', java: 'Java', cpp: 'C++', go: 'Go', rust: 'Rust', sql: 'SQL', bash: 'Bash', yaml: 'YAML', markdown: 'Markdown' } }),
             toolbarPlugin({
               toolbarClassName: classes.toolbar,
               toolbarContents: () => (
@@ -56,6 +61,8 @@ const MarkdownEditor = ({
                   <ListsToggle />
                   <Separator />
                   <BlockTypeSelect />
+                  <Separator />
+                  <InsertCodeBlock />
                 </>
               ),
             }),
